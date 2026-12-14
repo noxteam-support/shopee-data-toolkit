@@ -2,23 +2,37 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Shopee product research and shop data examples for Python. JSON/CSV export. Offline task polling. Eight markets.**
+**Shopee Advanced APIs: keyword search, shop product lists and category product lists. Real response samples. Python → JSON / CSV.**
 
-Connect Shopee product, shop and category data to your own research workflows with a small, dependency-free Python client. Data is provided by **[Xiapishu · 虾皮数据](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)**. This is a third-party data-service integration, independent of Shopee.
+Build product-research workflows around three asynchronous advanced APIs: discover products by keyword, inspect a shop’s product list, or explore products within a category. This dependency-free Python client handles task submission, polling and JSON/CSV export. Data is provided by **[Xiapishu · 虾皮数据](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)**. This is a third-party data-service integration, independent of Shopee.
 
 **[See real data samples](sample_data.json) · [Register for your own API key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [中文说明](README.zh-CN.md)**
 
-## Explore real data before signing up
+## Start with the advanced APIs
 
-These excerpts come from actual API responses captured on **2026-12-14**, with selected public fields retained:
+| Advanced API | Submit endpoint | Workflow | Real sample |
+|---|---|---|---|
+| **Keyword product search** | `POST /v1/jobs/search` | Find products for a keyword and market; review names, prices, sales and ratings | [Search response](sample_data.json) |
+| **Shop product list** | `POST /v1/jobs/shop_products` | Inspect a shop’s products; the example requests sales sorting | [Shop-product response](sample_shop_products.json) |
+| **Category product list** | `POST /v1/jobs/category_items` | Explore products in a selected market/category | [Category-product response](sample_category_items.json) |
 
-| Sample | What's inside | Useful for |
-|---|---|---|
-| [Product search](sample_data.json) | First 3 items from Singapore `coffee` results: product names, IDs, raw display prices, sales counts and ratings | Product research and CSV workflows |
-| [Shop details](sample_shop.json) | A Brazilian shop's public name, description, followers, item count and rating | Shop research and dashboards |
-| [Market categories](sample_categories.json) | First 2 root categories and observed root-category counts for each of 8 markets | Cross-market category navigation |
+**Submit once → keep the task ID → poll status → fetch results → export JSON/CSV.** These APIs return asynchronous tasks, so your application can store the ID and retrieve the result later. The CLI also supports resuming an existing task.
 
-Samples are historical excerpts, not complete or live responses. No working API credentials are included.
+Use search for keyword discovery, shop lists for competitor assortment research, and category lists for category exploration. Review public product fields before connecting them to your own analysis. Repeated snapshots and historical analysis require your own scheduled collection and storage.
+
+### See real results before registering
+
+All three advanced samples are excerpts of actual API responses captured on **2026-12-14**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. These are sample observations, not fixed page-size or availability guarantees.
+
+| Advanced sample | Request used | Observed full-page count | Included excerpt |
+|---|---|---:|---:|
+| [Keyword search](sample_data.json) | Singapore, `coffee`, page 1 | 30 | 3 items |
+| [Shop products](sample_shop_products.json) | Singapore, shop `303255924`, sales descending, page 1 | 20 | 3 items |
+| [Category products](sample_category_items.json) | Singapore, category `11012819`, page 1 | 30 | 3 items |
+
+Product fields include IDs, product names, raw display/original prices, sales counts and ratings where returned. Preserve raw price semantics: a returned display price of zero is not a verified free-product offer. Missing fields remain missing. No working API credentials are included.
+
+Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint; the three advanced excerpts above were validated in Singapore.
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
@@ -42,36 +56,7 @@ export XIAPISHU_API_KEY='YOUR_OWN_API_KEY'
 
 [.env.example](.env.example) documents the variable name; this script does not automatically load `.env` files. Live queries use your account's allowance/balance. Check the current service documentation for pricing and billing rules.
 
-### Query a shop
-
-```bash
-python3 shopee_data.py call shop/base \
-  --params '{"country":"br","shop_id":217167158}'
-```
-
-Or use Python directly:
-
-```python
-from shopee_data import Client
-
-client = Client()  # Reads XIAPISHU_API_KEY from your environment.
-shop = client.call("shop/detail", {"country": "br", "shop_id": 217167158})
-print(shop)
-```
-
-### Query a product and export CSV
-
-```bash
-python3 shopee_data.py --out product.json call product/detail \
-  --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
-
-python3 shopee_data.py --out product.csv --csv call product/detail \
-  --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
-```
-
-CSV fields: `market`, `shop_id`, `item_id`, `name`, `currency`, `price_raw`, `historical_sold`, `rating`. Missing values remain empty. Product CSV export supports ordinary product details and advanced product-list responses.
-
-### Search products: submit → poll → export
+### Advanced API quick start: submit → poll → export
 
 ```bash
 python3 shopee_data.py --out coffee-sg.csv --csv job search \
@@ -102,6 +87,37 @@ job_id = client.create_job("search", {"country": "sg", "keyword": "coffee", "pag
 result = client.wait_job(job_id)
 print(result)
 ```
+
+## Supporting ordinary queries
+
+### Query a shop
+
+```bash
+python3 shopee_data.py call shop/base \
+  --params '{"country":"br","shop_id":217167158}'
+```
+
+Or use Python directly:
+
+```python
+from shopee_data import Client
+
+client = Client()  # Reads XIAPISHU_API_KEY from your environment.
+shop = client.call("shop/detail", {"country": "br", "shop_id": 217167158})
+print(shop)
+```
+
+### Query a product and export CSV
+
+```bash
+python3 shopee_data.py --out product.json call product/detail \
+  --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
+
+python3 shopee_data.py --out product.csv --csv call product/detail \
+  --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
+```
+
+CSV fields: `market`, `shop_id`, `item_id`, `name`, `currency`, `price_raw`, `historical_sold`, `rating`. Missing values remain empty. Product CSV export supports ordinary product details and advanced product-list responses.
 
 ## Endpoints
 

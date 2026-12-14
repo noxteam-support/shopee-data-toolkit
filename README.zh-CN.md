@@ -2,25 +2,39 @@
 
 [English](README.md) | **简体中文**
 
-**虾皮商品与店铺数据 · Python 示例 · JSON / CSV 导出 · 异步任务轮询**
+**Shopee 高级接口：关键词商品搜索、店铺商品列表、类目商品列表 · 真实返回样例 · Python → JSON / CSV**
 
-用一份小型 Python 工具，把 Shopee 商品研究、店铺查询和市场类目数据接入自己的分析流程。支持 8 个市场，无第三方 Python 依赖。
+围绕三类高级接口建立选品分析流程：按关键词发现商品、查看店铺商品列表、探索指定类目的商品。Python 工具封装任务提交、状态查询、结果获取和 JSON / CSV 导出，无第三方依赖。
 
 数据接口由 **[虾皮数据 Xiapishu](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)** 提供。本项目是第三方数据服务的接入示例，与 Shopee 官方没有隶属关系。
 
 **[查看真实数据样例](sample_data.json) · [注册并获取自己的 API Key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [English guide](README.md)**
 
-## 先看数据，无需注册
+## 核心能力：三类高级接口
 
-仓库包含 2026-12-14 实际 API 响应的公开字段摘录。可以先看结果，再决定是否接入：
+| 高级接口 | 提交地址 | 适用场景 | 真实样例 |
+|---|---|---|---|
+| **关键词商品搜索** | `POST /v1/jobs/search` | 指定市场和关键词，查看商品名称、价格、销量、评分等返回字段 | [搜索结果](sample_data.json) |
+| **店铺商品列表** | `POST /v1/jobs/shop_products` | 查看目标店铺的商品构成；示例按销量降序查询 | [店铺商品结果](sample_shop_products.json) |
+| **类目商品列表** | `POST /v1/jobs/category_items` | 指定市场和类目，探索该类目的商品数据 | [类目商品结果](sample_category_items.json) |
 
-| 样例 | 内容 | 使用场景 |
-|---|---|---|
-| [商品搜索数据](sample_data.json) | 新加坡 `coffee` 搜索结果的前 3 条，含商品名、店铺/商品 ID、原始展示价格、销量、评分 | 选品、商品列表处理、CSV 分析 |
-| [店铺数据](sample_shop.json) | 巴西店铺的名称、简介、粉丝数、商品数和评分 | 店铺研究、数据面板 |
-| [8 市场类目数据](sample_categories.json) | 每个市场前 2 个根类目及实际根类目总数 | 跨市场类目导航 |
+**提交一次任务 → 保存任务 ID → 查询状态 → 获取结果 → 导出 JSON / CSV。** 高级接口采用异步任务方式，业务端可以保存 ID，稍后再获取结果；工具也支持通过已有 ID 继续查询。
 
-样例经过字段筛选，保留来源与采集日期；不是完整原始响应，也不是实时数据。仓库不包含可用 API Key。
+关键词搜索适合发现商品，店铺商品列表适合分析竞品店铺的商品构成，类目商品列表适合探索细分品类。可把公开商品字段接入自己的分析流程；持续监控和历史趋势分析需要自行定时采集、保存快照。
+
+### 三类高级接口，先看真实结果
+
+以下均为 **2026-12-14** 实际 API 响应的公开字段摘录，包含请求参数、当次完整页的商品数及前 3 条商品。观测到搜索/类目每页返回 **30 条**、店铺商品返回 **20 条**，仅代表此次样例，不承诺固定页数或可用性。
+
+| 高级接口样例 | 实际请求条件 | 当次完整页数量 | 展示摘录 |
+|---|---|---:|---:|
+| [关键词搜索](sample_data.json) | 新加坡、`coffee`、第 1 页 | 30 | 3 条 |
+| [店铺商品](sample_shop_products.json) | 新加坡、店铺 `303255924`、销量降序、第 1 页 | 20 | 3 条 |
+| [类目商品](sample_category_items.json) | 新加坡、类目 `11012819`、第 1 页 | 30 | 3 条 |
+
+按真实返回保留商品/店铺 ID、名称、原始展示价/原价、销量和评分等公开字段。价格保留 API 原始单位；返回展示价为 0 不代表核实为免费商品。缺失字段不补造，仓库不包含可用 API Key。
+
+辅助普通接口样例：[店铺详情](sample_shop.json)、[8 市场类目树](sample_categories.json)。各接口的市场支持以当前文档为准；上面三类高级样例均在新加坡市场完成验证。
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
@@ -43,6 +57,40 @@ export XIAPISHU_API_KEY='YOUR_OWN_API_KEY'
 ```
 
 [.env.example](.env.example) 仅用于说明变量名；脚本不会自动加载 `.env` 文件。实时调用受服务的账户余额、额度和计费规则约束，以控制台当前说明为准。
+
+### 高级接口快速接入：提交 → 等待 → 导出
+
+```bash
+python3 shopee_data.py --out coffee-sg.csv --csv job search \
+  --params '{"country":"sg","keyword":"coffee","page":1}'
+
+python3 shopee_data.py --out shop-products.json job shop_products \
+  --params '{"country":"sg","shop_id":303255924,"by":"sales","order":"desc","page":1}'
+
+python3 shopee_data.py --out category-products.json job category_items \
+  --params '{"country":"sg","category_id":11012819,"page":1}'
+```
+
+任务 ID 会输出到标准错误。默认每 5 秒查询一次，最多等 180 秒。超时后保留 ID，继续查询原任务即可，避免重复提交：
+
+```bash
+python3 shopee_data.py --out resumed.json resume YOUR_JOB_ID --market sg --wait 180
+```
+
+程序不会自动重试创建任务或普通查询。网络中断时先检查控制台记录，避免不必要的重复计量。
+
+Python 调用流程：
+
+```python
+from shopee_data import Client
+
+client = Client()
+job_id = client.create_job("search", {"country": "sg", "keyword": "coffee", "page": 1})
+result = client.wait_job(job_id)
+print(result)
+```
+
+## 辅助普通接口查询
 
 ### 查询店铺
 
@@ -72,27 +120,6 @@ python3 shopee_data.py --out product.csv --csv call product/detail \
 ```
 
 导出包含 `market`、`shop_id`、`item_id`、`name`、`currency`、`price_raw`、`historical_sold`、`rating`。字段缺失时保留空值，不补造数据。CSV 导出适用于商品详情和高级商品列表结果。
-
-### 搜索商品：提交任务 → 等待 → 导出
-
-```bash
-python3 shopee_data.py --out coffee-sg.csv --csv job search \
-  --params '{"country":"sg","keyword":"coffee","page":1}'
-
-python3 shopee_data.py --out shop-products.json job shop_products \
-  --params '{"country":"sg","shop_id":303255924,"by":"sales","order":"desc","page":1}'
-
-python3 shopee_data.py --out category-products.json job category_items \
-  --params '{"country":"sg","category_id":11012819,"page":1}'
-```
-
-任务 ID 会输出到标准错误。默认每 5 秒查询一次，最多等 180 秒。超时后保留 ID，继续查询原任务即可，避免重复提交：
-
-```bash
-python3 shopee_data.py --out resumed.json resume YOUR_JOB_ID --market sg --wait 180
-```
-
-程序不会自动重试创建任务或普通查询。网络中断时先检查控制台记录，避免不必要的重复计量。
 
 ## 可用接口
 
