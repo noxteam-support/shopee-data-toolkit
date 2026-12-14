@@ -1,0 +1,136 @@
+"""Offline regression tests; never access a live account or consume API credits."""
+
+import contextlib
+import io
+import json
+import os
+import tempfile
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from shopee_data import APIError, Client, csv_text, main, make_parser, product_rows
+
+
+class LanguageTests(unittest.TestCase):
+    def test_help_is_available_in_both_languages(self):
+        self.assertIn("帮助语言", make_parser("zh-CN").format_help())
+        self.assertIn("Help language", make_parser("en").format_help())
+
+    def test_chinese_demo_runs_without_credentials(self):
+        output = io.StringIO()
+        with patch.dict(os.environ, {}, clear=True), patch("sys.argv", ["shopee_data.py", "--lang", "zh-CN", "demo"]), contextlib.redirect_stdout(output):
+            self.assertEqual(main(), 0)
+        self.assertEqual(json.loads(output.getvalue())["market"], "sg")
+
+
+class ClientTests(unittest.TestCase):
+    def setUp(self):
+        self.client = Client("test-only-not-a-live-credential")
+
+    def test_missing_key_does_not_make_a_request(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(ValueError):
+                Client()
+
+    def test_request_keeps_key_in_header_and_preserves_unicode(self):
+        response = Mock()
+        response.read.return_value = b'{"status":"ok","data":{}}'
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        self.client._opener.open = Mock(return_value=response)
+        result = self.client.call("search/hint", {"country": "tw", "keyword": "咖啡"}, "GET")
+        request = self.client._opener.open.call_args.args[0]
+        self.assertNotIn(self.client._key, request.full_url)
+        self.assertEqual(request.get_header("X-api-key"), self.client._key)
+        self.assertIn("%E5%92%96%E5%95%A1", request.full_url)
+        self.assertEqual(result["status"], "ok")
+
+    def test_rejected_request_is_not_retried(self):
+        self.client._opener.open = Mock(side_effect=urllib.error.HTTPError(
+            "https://multiapi.xiapishu.com", 429, "Limited", {"Retry-After": "5"}, io.BytesIO(b"")))
+        with self.assertRaisesRegex(APIError, "429"):
+            self.client.call("category/tree", {"country": "sg"})
+        self.assertEqual(self.client._opener.open.call_count, 1)
+
+    def test_invalid_endpoint_or_market_is_rejected_locally(self):
+        with self.assertRaises(ValueError):
+            self.client.call("../../elsewhere", {"country": "sg"})
+        with self.assertRaises(ValueError):
+            self.client.call("category/tree", {"country": "unsupported"})
+
+    def test_malformed_json_is_actionable(self):
+        response = Mock()
+        response.read.return_value = b"<html>Temporary issue</html>"
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        self.client._opener.open = Mock(return_value=response)
+        with self.assertRaisesRegex(APIError, "non-JSON"):
+            self.client.call("category/tree", {"country": "sg"})
+
+    def test_job_polling_uses_existing_id_and_fetches_result(self):
+        expected = {"status": "ok", "data": {"items": []}}
+        with patch.object(self.client, "_request", side_effect=[
+            {"status": "queued"}, {"status": "done"}, expected,
+        ]) as request, patch("shopee_data.time.sleep"):
+            self.assertEqual(self.client.wait_job("xiapishu-unit-test"), expected)
+            self.assertTrue(all(call.args[0] == "GET" for call in request.call_args_list))
+            self.assertTrue(request.call_args_list[-1].args[1].endswith("/result"))
+
+    def test_failed_task_stops_polling(self):
+        with patch.object(self.client, "_request", return_value={"status": "failed"}) as request:
+            with self.assertRaisesRegex(APIError, "failed"):
+                self.client.wait_job("xiapishu-unit-test")
+            request.assert_called_once()
+
+    def test_timeout_preserves_job_id_for_resume(self):
+        with patch("shopee_data.time.monotonic", side_effect=[0, 2]):
+            with self.assertRaisesRegex(TimeoutError, "xiapishu-unit-test"):
+                self.client.wait_job("xiapishu-unit-test", max_wait=1)
+
+    def test_page_limit_prevents_invalid_task_submission(self):
+        with self.assertRaises(ValueError):
+            self.client.create_job("search", {"country": "sg", "page": 11})
+
+
+class ExportTests(unittest.TestCase):
+    def test_real_excerpt_normalizes_without_losing_zero_price(self):
+        sample = json.loads(Path(__file__).with_name("sample_data.json").read_text())
+        rows = product_rows(sample, "sg")
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["price_raw"], 0)
+        self.assertTrue(rows[0]["name"])
+
+    def test_csv_neutralizes_formula_text(self):
+        text = csv_text([{"name": "=SUM(1,2)", "price_raw": 0}])
+        self.assertIn("'=SUM", text)
+        self.assertIn(",0,", text)
+
+    def test_empty_recommendations_are_not_invented(self):
+        self.assertEqual(product_rows({"data": {"similar_result": None}}, "br"), [])
+
+    def test_demo_requires_no_network_or_key(self):
+        with patch.dict(os.environ, {}, clear=True), patch("sys.argv", ["shopee_data.py", "demo"]), contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(main(), 0)
+            self.assertEqual(json.loads(output.getvalue())["status"], "ok")
+
+    def test_output_does_not_overwrite_existing_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "existing.json"
+            target.write_text("keep")
+            with patch("sys.argv", ["shopee_data.py", "--out", str(target), "demo"]), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(), 1)
+            self.assertEqual(target.read_text(), "keep")
+
+    def test_existing_output_does_not_start_a_paid_request(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "existing.json"
+            target.write_text("keep")
+            with patch("sys.argv", ["shopee_data.py", "--out", str(target), "job", "search", "--params", '{"country":"sg","keyword":"coffee"}']), patch("shopee_data.Client") as client, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(), 1)
+                client.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

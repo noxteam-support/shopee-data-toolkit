@@ -1,0 +1,145 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-14",
+    "source": "/api/v1/shopee/category/tree",
+    "note": "First two root categories per market from actual responses; names and counts can change."
+  },
+  "markets": {
+    "br": {
+      "actual_root_count": 30,
+      "categories_excerpt": [
+        {
+          "catid": 11059998,
+          "display_name": "Roupas Femininas",
+          "name": "Women Clothes",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11059983,
+          "display_name": "Casa e Construção",
+          "name": "Home & Construction",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "sg": {
+      "actual_root_count": 27,
+      "categories_excerpt": [
+        {
+          "catid": 11012819,
+          "display_name": "Women's Apparel",
+          "name": "Women's Apparel",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11012963,
+          "display_name": "Men's Wear",
+          "name": "Men's Wear",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "tw": {
+      "actual_root_count": 24,
+      "categories_excerpt": [
+        {
+          "catid": 11040766,
+          "display_name": "女生衣著",
+          "name": "Women's Apparel",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11041120,
+          "display_name": "書籍及雜誌期刊",
+          "name": "Books & Magazines",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "my": {
+      "actual_root_count": 25,
+      "categories_excerpt": [
+        {
+          "catid": 11000979,
+          "display_name": "Mobile & Accessories",
+          "name": "Mobile & Accessories",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11000538,
+          "display_name": "Women Clothes",
+          "name": "Women Clothes",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "th": {
+      "actual_root_count": 24,
+      "categories_excerpt": [
+        {
+          "catid": 11044959,
+          "display_name": "ความงามและของใช้ส่วนตัว",
+          "name": "Beauty & Personal Care",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11044942,
+          "display_name": "กลุ่มผลิตภัณฑ์เพื่อสุขภาพ",
+          "name": "Health & Wellness",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "vn": {
+      "actual_root_count": 27,
+      "categories_excerpt": [
+        {
+          "catid": 11035567,
+          "display_name": "Thời Trang Nam",
+          "name": "Men Clothes",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11035639,
+          "display_name": "Thời Trang Nữ",
+          "name": "Women Clothes",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "id": {
+      "actual_root_count": 26,
+      "categories_excerpt": [
+        {
+          "catid": 11044258,
+          "display_name": "Elektronik",
+          "name": "Electronics",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11043451,
+          "display_name": "Makanan & Minuman",
+          "name": "Food & Beverages",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "ph": {
+      "actual_root_count": 25,
+      "categories_excerpt": [
+        {
+          "catid": 11021587,
+          "display_name": "Men's Apparel",
+          "name": "Men's Apparel",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11021963,
+          "display_name": "Women's Apparel",
+          "name": "Women's Apparel",
+          "parent_catid": 0
+        }
+      ]
+    }
+  }
+}

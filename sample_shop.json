@@ -1,0 +1,22 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-14",
+    "source": "/api/v1/shopee/shop/detail",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158
+    },
+    "note": "Selected public fields from a real API response; not the complete response."
+  },
+  "status": "ok",
+  "data": {
+    "shopid": 217167158,
+    "name": "Livraria Cordeiro",
+    "description": "Livraria Cordeiro, propagando a Palavra de Deus através da literatura. ",
+    "follower_count": 74404,
+    "item_count": 6318,
+    "rating_star": 4.947473,
+    "response_rate": 99,
+    "is_official_shop": true
+  }
+}

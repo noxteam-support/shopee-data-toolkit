@@ -1,0 +1,89 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-14",
+    "source": "Xiapishu API /v1/jobs/search",
+    "query": {
+      "country": "sg",
+      "keyword": "coffee",
+      "page": 1
+    },
+    "actual_page_count": 30,
+    "excerpt_count": 3,
+    "note": "Real response excerpt, selected public fields only. Display prices are raw API values; a promotional zero is not a validated free-product offer."
+  },
+  "market": "sg",
+  "status": "ok",
+  "data": {
+    "items": [
+      {
+        "itemid": 44484680469,
+        "shopid": 1932570047,
+        "item_data": {
+          "itemid": 44484680469,
+          "shopid": 1932570047,
+          "item_card_display_price": {
+            "price": 0,
+            "original_price": 698000
+          },
+          "item_card_display_sold_count": {
+            "historical_sold_count": 2263,
+            "monthly_sold_count": 1284
+          },
+          "item_rating": {
+            "rating_star": 4.933884297520661
+          }
+        },
+        "item_card_displayed_asset": {
+          "name": "OLDTOWN Instant Premix White Coffee,15 Sticks [HALAL]",
+          "shop_location": "Malaysia"
+        }
+      },
+      {
+        "itemid": 54321249742,
+        "shopid": 1932570047,
+        "item_data": {
+          "itemid": 54321249742,
+          "shopid": 1932570047,
+          "item_card_display_price": {
+            "price": 0,
+            "original_price": 556000
+          },
+          "item_card_display_sold_count": {
+            "historical_sold_count": 166,
+            "monthly_sold_count": 107
+          },
+          "item_rating": {
+            "rating_star": 4.916666666666667
+          }
+        },
+        "item_card_displayed_asset": {
+          "name": "NESCAFE 3in1 18g x 25s",
+          "shop_location": "Malaysia"
+        }
+      },
+      {
+        "itemid": 49469431571,
+        "shopid": 1932570047,
+        "item_data": {
+          "itemid": 49469431571,
+          "shopid": 1932570047,
+          "item_card_display_price": {
+            "price": 0,
+            "original_price": 610000
+          },
+          "item_card_display_sold_count": {
+            "historical_sold_count": 264,
+            "monthly_sold_count": 222
+          },
+          "item_rating": {
+            "rating_star": 4.979591836734694
+          }
+        },
+        "item_card_displayed_asset": {
+          "name": "Aik Cheong Cafe Art Instant Coffee, 12 Flavors Exp122027-2028",
+          "shop_location": "Malaysia"
+        }
+      }
+    ]
+  }
+}
