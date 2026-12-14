@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.pem
+*api-key*
+__pycache__/
+*.py[cod]
+.venv/
+exports/
+raw/
+.DS_Store
