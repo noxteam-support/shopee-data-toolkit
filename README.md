@@ -105,7 +105,7 @@ if following is not None:
 
 `next_page_params` only constructs parameters. It does not make a request. It stops at page 10, an empty list, or `nomore=true`, and keeps the original first-page token on later pages. Do not replace it with a job ID or the redacted marker in repository samples. To keep a saved parameter object out of shell quoting, use `job search --params-file next-page.json` (the same option is available for `call`).
 
-The service documents 7-day result retention, an account limit of 5 concurrent requests and 120 requests/minute. Advanced trial credits permit only one running task at a time; run the examples sequentially. See the current console for billing: ordinary $1.5/1,000 and advanced $20/1,000, with separate trial allowances. The docs say failed advanced tasks are refunded; this project does not verify your ledger or settlement.
+The service documents 7-day result retention, an account limit of 5 concurrent requests and 120 requests/minute. Advanced trial credits permit only one running task at a time; run the examples sequentially. See the current console for billing: ordinary $1.5/1,000 and advanced $9.8/1,000, with separate trial allowances. The docs say failed advanced tasks are refunded; this project does not verify your ledger or settlement.
 
 
 ## Supporting ordinary queries
