@@ -1,0 +1,208 @@
+{
+  "verified_on": "2026-12-15",
+  "documentation": [
+    "https://xiapishu.com/console/#docs",
+    "https://xiapishu.com/data/"
+  ],
+  "base_url": "https://multiapi.xiapishu.com",
+  "endpoints": [
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/base",
+      "parameters": [
+        "country",
+        "shop_id",
+        "url",
+        "username"
+      ],
+      "sample": "samples/shop_base.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/detail",
+      "parameters": [
+        "country",
+        "shop_id",
+        "url",
+        "username"
+      ],
+      "sample": "samples/shop_detail.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/categories",
+      "parameters": [
+        "country",
+        "page",
+        "shop_id"
+      ],
+      "sample": "samples/shop_categories.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/ratings",
+      "parameters": [
+        "country",
+        "page",
+        "shop_id",
+        "stars"
+      ],
+      "sample": "samples/shop_ratings.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/vouchers",
+      "parameters": [
+        "country",
+        "shop_id"
+      ],
+      "sample": "samples/shop_vouchers.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/shop/items",
+      "parameters": [
+        "country",
+        "order",
+        "page",
+        "shop_id",
+        "sort_by"
+      ],
+      "sample": "samples/shop_items.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/product/detail",
+      "parameters": [
+        "country",
+        "item_id",
+        "raw",
+        "shop_id"
+      ],
+      "sample": "samples/product_detail.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/product/similar",
+      "parameters": [
+        "country",
+        "item_id",
+        "page",
+        "shop_id"
+      ],
+      "sample": "samples/product_similar.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/homepage/daily-discover",
+      "parameters": [
+        "country",
+        "page"
+      ],
+      "sample": "samples/homepage_daily-discover.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/flash/items",
+      "parameters": [
+        "category_id",
+        "country",
+        "page",
+        "promotion_id"
+      ],
+      "sample": "samples/flash_items.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/category/tree",
+      "parameters": [
+        "country"
+      ],
+      "sample": "samples/category_tree.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/search/hint",
+      "parameters": [
+        "country",
+        "keyword"
+      ],
+      "sample": "samples/search_hint.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/search/trending",
+      "parameters": [
+        "country",
+        "offset"
+      ],
+      "sample": "samples/search_trending.json"
+    },
+    {
+      "tier": "ordinary",
+      "endpoint": "/api/v1/shopee/official/shops",
+      "parameters": [
+        "category",
+        "country",
+        "page"
+      ],
+      "sample": "samples/official_shops.json"
+    },
+    {
+      "tier": "advanced",
+      "endpoint": "/v1/jobs/search",
+      "parameters": [
+        "country",
+        "keyword",
+        "page",
+        "page_token"
+      ],
+      "sample": "sample_data.json"
+    },
+    {
+      "tier": "advanced",
+      "endpoint": "/v1/jobs/shop_products",
+      "parameters": [
+        "by",
+        "country",
+        "order",
+        "page",
+        "shop_id"
+      ],
+      "sample": "sample_shop_products.json"
+    },
+    {
+      "tier": "advanced",
+      "endpoint": "/v1/jobs/category_items",
+      "parameters": [
+        "category_id",
+        "country",
+        "page",
+        "page_token"
+      ],
+      "sample": "sample_category_items.json"
+    }
+  ],
+  "pagination": {
+    "page_range": [
+      1,
+      10
+    ],
+    "page_token_required_from_page_2": [
+      "search",
+      "category_items"
+    ],
+    "shop_products_requires_token": false,
+    "search_category_page_size": {
+      "default": 30,
+      "id": 20
+    },
+    "shop_products_page_size": 20
+  },
+  "notes": [
+    "Parameter lists reflect the documented client allowlist; response fields may contain additional nested envelopes.",
+    "raw=true is supported for product/detail; CSV uses the default normalized product response.",
+    "limit is ignored by advanced APIs; this client requires callers to omit it.",
+    "Actual market support is endpoint-specific; shop/ratings and shop/items do not currently support tw."
+  ]
+}

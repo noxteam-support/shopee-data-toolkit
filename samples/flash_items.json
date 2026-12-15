@@ -1,0 +1,70 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/flash/items",
+    "query": {
+      "country": "br",
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "item_brief_list": [
+        {
+          "catid": 2,
+          "itemid": 21777388842
+        },
+        {
+          "catid": 11,
+          "itemid": 21777222140
+        },
+        {
+          "catid": 7,
+          "itemid": 58268801298
+        }
+      ],
+      "items": [
+        {
+          "historical_sold": 4211,
+          "image": "sg-11134201-7qvdm-lf2k833oje1877",
+          "item_rating": {
+            "rating_star": 4.934177
+          },
+          "itemid": 21777388842,
+          "name": "Bolsa de Transporte para Ferramentas 12 Polegadas Bosch",
+          "price": 5790000,
+          "price_before_discount": 7421000,
+          "shopid": 357239640
+        },
+        {
+          "historical_sold": 9768,
+          "image": "br-11134207-820l5-mptxg0lzoniaf8",
+          "item_rating": {
+            "rating_star": 4.941444
+          },
+          "itemid": 21777222140,
+          "name": "Kit 3 Colágeno Verisol Renova Be com Ácido Hialurônico, Biotina, Zinco e Vitamina C em Pó + 4 Sachês Sérum Firmador",
+          "price": 16711000,
+          "price_before_discount": 35614000,
+          "shopid": 668638669
+        },
+        {
+          "historical_sold": 594,
+          "image": "br-11134207-820mb-mu795p5070u9ac",
+          "item_rating": {
+            "rating_star": 4.946939
+          },
+          "itemid": 58268801298,
+          "name": "1 Par Aparador De Soco Manopla De Foco Para Muay Thai Boxe Luta Taekwondo",
+          "price": 5772000,
+          "price_before_discount": 5890000,
+          "shopid": 1461429714
+        }
+      ]
+    },
+    "error": 0,
+    "error_msg": null
+  }
+}

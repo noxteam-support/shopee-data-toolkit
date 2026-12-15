@@ -1,0 +1,18 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/product/similar",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158,
+      "item_id": 46268303264,
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "error": 0,
+    "error_msg": "success"
+  }
+}

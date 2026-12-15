@@ -1,0 +1,36 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/search/hint",
+    "query": {
+      "country": "br",
+      "keyword": "livro"
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "error": null,
+    "error_msg": null,
+    "keywords": [
+      {
+        "cat_display_name": "",
+        "catid": 0,
+        "data": null,
+        "keyword": "livro bobbie goods"
+      },
+      {
+        "cat_display_name": "",
+        "catid": 0,
+        "data": null,
+        "keyword": "livro de colorir"
+      },
+      {
+        "cat_display_name": "",
+        "catid": 0,
+        "data": null,
+        "keyword": "livros de romance"
+      }
+    ]
+  }
+}

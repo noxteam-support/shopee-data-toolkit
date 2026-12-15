@@ -1,0 +1,42 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/search/trending",
+    "query": {
+      "country": "br",
+      "offset": 0
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "has_more": true,
+      "queries": [
+        {
+          "image": "br-11134207-7r98o-lr8snz7p9ngtc3",
+          "images": [
+            "br-11134207-7r98o-lr8snz7p9ngtc3"
+          ],
+          "text": "Aipede Tablet"
+        },
+        {
+          "image": "sg-11134201-7ravf-mat7oa74wuoy6b",
+          "images": [
+            "sg-11134201-7ravf-mat7oa74wuoy6b"
+          ],
+          "text": "Calça Estilo Y2k"
+        },
+        {
+          "image": "br-11134207-81z1k-mgw9dr9x0s918b",
+          "images": [
+            "br-11134207-81z1k-mgw9dr9x0s918b"
+          ],
+          "text": "Conjunto De Canetas Marcadores"
+        }
+      ]
+    },
+    "error": null,
+    "error_msg": null
+  }
+}

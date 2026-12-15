@@ -22,6 +22,27 @@ ENDPOINTS = {
     "search/hint", "search/trending", "official/shops",
 }
 JOBS = {"search", "shop_products", "category_items"}
+PARAMETERS = {
+    "shop/base": {"country", "shop_id", "username", "url"},
+    "shop/detail": {"country", "shop_id", "username", "url"},
+    "shop/categories": {"country", "shop_id", "page"},
+    "shop/ratings": {"country", "shop_id", "stars", "page"},
+    "shop/vouchers": {"country", "shop_id"},
+    "shop/items": {"country", "shop_id", "page", "sort_by", "order"},
+    "product/detail": {"country", "shop_id", "item_id", "raw"},
+    "product/similar": {"country", "shop_id", "item_id", "page"},
+    "homepage/daily-discover": {"country", "page"},
+    "flash/items": {"country", "page", "promotion_id", "category_id"},
+    "category/tree": {"country"},
+    "search/hint": {"country", "keyword"},
+    "search/trending": {"country", "offset"},
+    "official/shops": {"country", "category", "page"},
+}
+JOB_PARAMETERS = {
+    "search": {"country", "keyword", "page", "page_token"},
+    "shop_products": {"country", "shop_id", "page", "by", "order"},
+    "category_items": {"country", "category_id", "page", "page_token"},
+}
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024
 CSV_FIELDS = ["market", "shop_id", "item_id", "name", "currency", "price_raw", "historical_sold", "rating"]
 
@@ -35,6 +56,75 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+def validate_params(endpoint: str, params: dict, *, advanced: bool = False) -> None:
+    """Check the documented parameter allowlist before consuming API credits."""
+    if not isinstance(params, dict):
+        raise ValueError("Parameters must be a JSON object")
+    if any(not isinstance(key, str) for key in params):
+        raise ValueError("Parameter names must be strings")
+    allowed = JOB_PARAMETERS[endpoint] if advanced else PARAMETERS[endpoint]
+    unknown = params.keys() - allowed
+    if unknown:
+        raise ValueError("Unsupported parameters: " + ", ".join(sorted(unknown)))
+    if not isinstance(params.get("country"), str) or params["country"] not in MARKETS:
+        raise ValueError("country must be one of: " + ", ".join(sorted(MARKETS)))
+    if not advanced and endpoint in {"shop/items", "shop/ratings"} and params["country"] == "tw":
+        raise ValueError(endpoint + " does not currently support tw")
+    if endpoint in {"shop/base", "shop/detail"}:
+        if not any(params.get(key) for key in ("shop_id", "username", "url")):
+            raise ValueError("Provide shop_id, username or url")
+    required = []
+    if endpoint.startswith("shop/") and endpoint not in {"shop/base", "shop/detail"}:
+        required.append("shop_id")
+    if endpoint.startswith("product/"):
+        required.extend(["shop_id", "item_id"])
+    if endpoint in {"search", "search/hint"}:
+        required.append("keyword")
+    if endpoint == "shop_products":
+        required.append("shop_id")
+    if endpoint == "category_items":
+        required.append("category_id")
+    for key in required:
+        if not params.get(key):
+            raise ValueError("Missing required parameter: " + key)
+    for key in ("shop_id", "item_id", "category_id", "promotion_id"):
+        if key in params and (isinstance(params[key], bool) or not isinstance(params[key], int) or params[key] <= 0):
+            raise ValueError(key + " must be a positive integer")
+    if "page" in params or advanced:
+        page = params.get("page", 1)
+        if isinstance(page, bool) or not isinstance(page, int) or page < 1 or (advanced and page > 10):
+            raise ValueError("page must be a positive integer" + (" from 1 to 10" if advanced else ""))
+        if endpoint in {"search", "category_items"} and page > 1:
+            token = params.get("page_token")
+            if not isinstance(token, str) or not token.strip():
+                raise ValueError("page_token from page 1 is required for page 2 and later")
+    if "raw" in params and not isinstance(params["raw"], bool):
+        raise ValueError("raw must be a JSON boolean")
+    if advanced and endpoint == "shop_products" and params.get("by", "pop") not in {"pop", "sales", "ctime", "relevancy", "price"}:
+        raise ValueError("Unsupported shop_products sort field")
+    if "order" in params and params["order"] not in {"desc", "asc"}:
+        raise ValueError("order must be desc or asc")
+
+
+def next_page_params(kind: str, params: dict, result: dict) -> dict | None:
+    """Build one explicit next-page request; never submit or auto-charge a task."""
+    if kind not in JOBS:
+        raise ValueError("Unknown task kind")
+    validate_params(kind, params, advanced=True)
+    data = result.get("data")
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        raise ValueError("Expected a completed advanced product-list result")
+    if params.get("page", 1) >= 10 or data.get("nomore") is True or not data["items"]:
+        return None
+    following = {**params, "page": params.get("page", 1) + 1}
+    if kind in {"search", "category_items"}:
+        token = params.get("page_token") if params.get("page", 1) > 1 else data.get("page_token")
+        if not isinstance(token, str) or not token.strip():
+            raise ValueError("Result has no page_token; preserve the token returned by page 1")
+        following["page_token"] = token
+    return following
 
 
 class Client:
@@ -57,7 +147,8 @@ class Client:
         headers = {"X-API-Key": self._key, "Accept": "application/json", "User-Agent": "shopee-data-toolkit/0.1"}
         body = None
         if method == "GET":
-            url += "?" + urllib.parse.urlencode(params) if params else ""
+            query = {key: str(value).lower() if isinstance(value, bool) else value for key, value in params.items()}
+            url += "?" + urllib.parse.urlencode(query) if params else ""
         else:
             headers["Content-Type"] = "application/json"
             body = json.dumps(params).encode("utf-8")
@@ -83,7 +174,7 @@ class Client:
             raise APIError("API returned a non-JSON response") from None
         if not isinstance(result, dict):
             raise APIError("Expected a JSON object")
-        if result.get("status") in {"error", "failed"}:
+        if result.get("status") == "error" or (result.get("status") == "failed" and not re.fullmatch(r"/v1/jobs/[A-Za-z0-9_-]+", path)):
             raise APIError("API reported failure; inspect the service documentation or dashboard")
         return result
 
@@ -93,17 +184,14 @@ class Client:
             raise ValueError("Unknown endpoint: " + endpoint)
         if method not in {"GET", "POST"}:
             raise ValueError("method must be GET or POST")
-        if params.get("country") not in MARKETS:
-            raise ValueError("country must be one of: " + ", ".join(sorted(MARKETS)))
+        validate_params(endpoint, params)
         return self._request(method, "/api/v1/shopee/" + endpoint, params)
 
     def create_job(self, kind: str, params: dict) -> str:
         """Submit exactly once; ambiguous network errors are never retried."""
-        if kind not in JOBS or params.get("country") not in MARKETS:
+        if kind not in JOBS:
             raise ValueError("Unsupported task or market")
-        page = params.get("page", 1)
-        if isinstance(page, bool) or not isinstance(page, int) or not 1 <= page <= 10:
-            raise ValueError("page must be an integer from 1 to 10")
+        validate_params(kind, params, advanced=True)
         result = self._request("POST", "/v1/jobs/" + kind, params)
         job_id = result.get("job_id")
         if not isinstance(job_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", job_id):
@@ -128,7 +216,11 @@ class Client:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise TimeoutError(f"Task {job_id} completed; retrieve its result later")
-                return self._request("GET", "/v1/jobs/" + job_id + "/result", timeout=min(self.timeout, remaining))
+                result = self._request("GET", "/v1/jobs/" + job_id + "/result", timeout=min(self.timeout, remaining))
+                data = result.get("data")
+                if result.get("status") != "ok" or not isinstance(data, dict) or not isinstance(data.get("items"), list):
+                    raise APIError(f"Task {job_id}: result did not contain a product list")
+                return result
             if status in {"failed", "cancelled", "expired"}:
                 raise APIError(f"Task {job_id}: {status}")
             if status not in {"accepted", "queued", "running"}:
@@ -161,9 +253,9 @@ def product_rows(result: dict, market: str) -> list[dict]:
         sold = sold if isinstance(sold, dict) else {}
         rating = rating if isinstance(rating, dict) else {}
         rows.append({
-            "market": market, "shop_id": entry.get("shopid", item.get("shopid")),
-            "item_id": entry.get("itemid", item.get("itemid")),
-            "name": asset.get("name", item.get("name", "")),
+            "market": market, "shop_id": entry.get("shopid", item.get("shopid", item.get("shop_id"))),
+            "item_id": entry.get("itemid", item.get("itemid", item.get("item_id"))),
+            "name": asset.get("name", item.get("name", item.get("title", ""))),
             "currency": item.get("currency", ""),
             "price_raw": price.get("price", item.get("price")),
             "historical_sold": sold.get("historical_sold_count", item.get("historical_sold")),
@@ -201,11 +293,15 @@ def make_parser(lang: str = "en") -> argparse.ArgumentParser:
     commands.add_parser("demo", help=text("Read real-data excerpts; no key or network required", "读取真实数据摘录，不需要密钥或网络"))
     call = commands.add_parser("call", help=text("Query an ordinary endpoint", "调用普通接口"))
     call.add_argument("endpoint", choices=sorted(ENDPOINTS))
-    call.add_argument("--params", required=True, help=text("JSON parameters including country", "JSON格式参数，包含country市场代码"))
+    call_params = call.add_mutually_exclusive_group(required=True)
+    call_params.add_argument("--params", help=text("JSON parameters including country", "JSON格式参数，包含country市场代码"))
+    call_params.add_argument("--params-file", type=Path, help=text("Read a local JSON parameter file", "读取本地JSON参数文件"))
     call.add_argument("--method", choices=["GET", "POST"], default="POST")
     job = commands.add_parser("job", help=text("Submit an offline task and wait for results", "提交高级离线任务并等待结果"))
     job.add_argument("kind", choices=sorted(JOBS))
-    job.add_argument("--params", required=True)
+    job_params = job.add_mutually_exclusive_group(required=True)
+    job_params.add_argument("--params", help=text("JSON parameters; page_token required from page 2", "JSON参数，第2页起需要page_token"))
+    job_params.add_argument("--params-file", type=Path, help=text("Read JSON parameters, including a saved page token", "读取含翻页令牌的JSON参数文件"))
     job.add_argument("--wait", type=float, default=180)
     resume = commands.add_parser("resume", help=text("Poll an existing job without submitting another", "继续查询已有任务，不重新提交"))
     resume.add_argument("job_id")
@@ -234,9 +330,11 @@ def main() -> int:
                 market = args.market
                 result = client.wait_job(args.job_id, max_wait=args.wait)
             else:
-                params = json.loads(args.params)
+                params = json.loads(args.params_file.read_text(encoding="utf-8") if args.params_file else args.params)
                 if not isinstance(params, dict):
                     raise ValueError("--params must be a JSON object")
+                if args.csv and params.get("raw") is True:
+                    raise ValueError("raw=true returns a full page object; use JSON output instead of CSV")
                 market = params.get("country", "")
                 if args.command == "call":
                     result = client.call(args.endpoint, params, args.method)

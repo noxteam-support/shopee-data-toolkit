@@ -1,141 +1,574 @@
 {
   "_sample": {
-    "captured_at": "2026-12-14",
+    "captured_at": "2026-12-15",
     "source": "/api/v1/shopee/category/tree",
-    "note": "First two root categories per market from actual responses; names and counts can change."
+    "note": "Two root categories per market; selected fields and truncated child arrays."
   },
-  "markets": {
+  "status": "ok",
+  "data": {
     "br": {
-      "actual_root_count": 30,
-      "categories_excerpt": [
+      "root_category_count": 30,
+      "categories": [
         {
           "catid": 11059998,
+          "children": [
+            {
+              "catid": 11060245,
+              "children": null,
+              "display_name": "Vestidos",
+              "image": "br-50009109-684aa4dde81bf5bbcdb5fd0d5496e147",
+              "name": "Dresses",
+              "parent_catid": 11059998
+            },
+            {
+              "catid": 11060261,
+              "children": null,
+              "display_name": "Blusas",
+              "image": "br-50009109-669849a835b5a84b3c4263eb0fa6cb9e",
+              "name": "Tops",
+              "parent_catid": 11059998
+            },
+            {
+              "catid": 11060257,
+              "children": null,
+              "display_name": "Saias",
+              "image": "br-50009109-eb120810243f01212f4a8884b062d67a",
+              "name": "Skirts",
+              "parent_catid": 11059998
+            }
+          ],
           "display_name": "Roupas Femininas",
+          "image": "br-50009109-111d4ee81a591253da7f8a9fc2775860",
           "name": "Women Clothes",
           "parent_catid": 0
         },
         {
           "catid": 11059983,
+          "children": [
+            {
+              "catid": 11060107,
+              "children": null,
+              "display_name": "Decoração",
+              "image": "ba8374c116316899a4c841c0c8a84526",
+              "name": "Decoration",
+              "parent_catid": 11059983
+            },
+            {
+              "catid": 11060116,
+              "children": null,
+              "display_name": "Artigos de Cozinha",
+              "image": "5ed105ad503ea71b543a07cbd51f0087",
+              "name": "Kitchenware",
+              "parent_catid": 11059983
+            },
+            {
+              "catid": 11060106,
+              "children": null,
+              "display_name": "Roupas de Cama",
+              "image": "0241c560528148a847b9c667913a8be7",
+              "name": "Bedding",
+              "parent_catid": 11059983
+            }
+          ],
           "display_name": "Casa e Construção",
+          "image": "br-50009109-69c63b2deabe837ed5f41fd5d9b84762",
           "name": "Home & Construction",
           "parent_catid": 0
         }
       ]
     },
     "sg": {
-      "actual_root_count": 27,
-      "categories_excerpt": [
+      "root_category_count": 27,
+      "categories": [
         {
           "catid": 11012819,
+          "children": [
+            {
+              "catid": 11027727,
+              "children": null,
+              "display_name": "Tops",
+              "image": "sg-50009109-08d567c0f67cc5325db27322ead9efce",
+              "name": "Tops",
+              "parent_catid": 11012819
+            },
+            {
+              "catid": 11027710,
+              "children": null,
+              "display_name": "Dresses",
+              "image": "sg-50009109-50b48efed3ce69c283c6eee1dad46d7e",
+              "name": "Dresses",
+              "parent_catid": 11012819
+            },
+            {
+              "catid": 11012959,
+              "children": null,
+              "display_name": "Traditional Wear",
+              "image": "bb788857662952d6b352b53c6d81fcd0",
+              "name": "Traditional Wear",
+              "parent_catid": 11012819
+            }
+          ],
           "display_name": "Women's Apparel",
+          "image": "567b6dc3d7ebd8d1a3fd18b84ea47d9a",
           "name": "Women's Apparel",
           "parent_catid": 0
         },
         {
           "catid": 11012963,
+          "children": [
+            {
+              "catid": 11027774,
+              "children": null,
+              "display_name": "Traditional Wear",
+              "image": "b0db98db1717a046d24f3cee0421e5c8",
+              "name": "Traditional Wear",
+              "parent_catid": 11012963
+            },
+            {
+              "catid": 11027757,
+              "children": null,
+              "display_name": "Pants",
+              "image": "ae48f6b21ff84bc6ac7cff943890bf3e",
+              "name": "Pants",
+              "parent_catid": 11012963
+            },
+            {
+              "catid": 11027745,
+              "children": null,
+              "display_name": "Occasion Wear",
+              "image": "dda3aeeeb1427d678b2de67fb79bea27",
+              "name": "Occasion Wear",
+              "parent_catid": 11012963
+            }
+          ],
           "display_name": "Men's Wear",
+          "image": "3e08fcc4c1e50937b88bf851b16e8ee9",
           "name": "Men's Wear",
           "parent_catid": 0
         }
       ]
     },
     "tw": {
-      "actual_root_count": 24,
-      "categories_excerpt": [
+      "root_category_count": 24,
+      "categories": [
         {
           "catid": 11040766,
+          "children": [
+            {
+              "catid": 11042304,
+              "children": null,
+              "display_name": "T恤",
+              "image": "tw-11134258-7rbk6-m8ej742tbz6v31",
+              "name": "T-Shirts",
+              "parent_catid": 11040766
+            },
+            {
+              "catid": 11042305,
+              "children": null,
+              "display_name": "長褲",
+              "image": "tw-11134258-7rbkc-m8ej6wv3w0yvd7",
+              "name": "Pants",
+              "parent_catid": 11040766
+            },
+            {
+              "catid": 11040770,
+              "children": null,
+              "display_name": "內睡衣",
+              "image": "tw-11134258-7rbk6-m8emqgxk13ts55",
+              "name": "Lingerie",
+              "parent_catid": 11040766
+            }
+          ],
           "display_name": "女生衣著",
+          "image": "17f3879a1872099681d7b85101e187db",
           "name": "Women's Apparel",
           "parent_catid": 0
         },
         {
           "catid": 11041120,
+          "children": [
+            {
+              "catid": 11041121,
+              "children": null,
+              "display_name": "其他書籍",
+              "image": "104013d0bc33bfb70e4058d9a6d7c9fc",
+              "name": "Others Book",
+              "parent_catid": 11041120
+            },
+            {
+              "catid": 11041122,
+              "children": null,
+              "display_name": "商業理財書籍",
+              "image": "a8ff51ce4ed1ea0ac4845853ff6b8292",
+              "name": "Business & Investment Book",
+              "parent_catid": 11041120
+            },
+            {
+              "catid": 11041123,
+              "children": null,
+              "display_name": "求職、自我成長書籍",
+              "image": "a8ff51ce4ed1ea0ac4845853ff6b8292",
+              "name": "Careers, Self Help & Personal Development Book",
+              "parent_catid": 11041120
+            }
+          ],
           "display_name": "書籍及雜誌期刊",
+          "image": "b1edb3defd6f3d59016fe881f6b9aab5",
           "name": "Books & Magazines",
           "parent_catid": 0
         }
       ]
     },
     "my": {
-      "actual_root_count": 25,
-      "categories_excerpt": [
+      "root_category_count": 25,
+      "categories": [
         {
           "catid": 11000979,
+          "children": [
+            {
+              "catid": 11032861,
+              "children": null,
+              "display_name": "Mobile Reloads & Sim Cards",
+              "image": "3e816bf91e13914522a74dd202fdc742",
+              "name": "Mobile Reloads & Sim Cards",
+              "parent_catid": 11000979
+            },
+            {
+              "catid": 11000989,
+              "children": null,
+              "display_name": "Audio",
+              "image": "41e79010c3b481fcebe5765a147270e5",
+              "name": "Audio",
+              "parent_catid": 11000979
+            },
+            {
+              "catid": 11001003,
+              "children": null,
+              "display_name": "Cables & Chargers",
+              "image": "f33482e0b6d7cc1016ffa6f05e37a073",
+              "name": "Cables & Chargers",
+              "parent_catid": 11000979
+            }
+          ],
           "display_name": "Mobile & Accessories",
+          "image": "7ea3e07f2e6f57272c6641e4ce3f1632",
           "name": "Mobile & Accessories",
           "parent_catid": 0
         },
         {
           "catid": 11000538,
+          "children": [
+            {
+              "catid": 11000580,
+              "children": null,
+              "display_name": "Tops",
+              "image": "684bc74e905025e15f1e6c2dd3a60731",
+              "name": "Tops",
+              "parent_catid": 11000538
+            },
+            {
+              "catid": 11000581,
+              "children": null,
+              "display_name": "Traditional Wear",
+              "image": "49b1c8d7596b1fb306974f0078807b36",
+              "name": "Traditional Wear",
+              "parent_catid": 11000538
+            },
+            {
+              "catid": 11000582,
+              "children": null,
+              "display_name": "Sports & Beachwear",
+              "image": "88f309c19002bf4d80dd319d0c72bc8b",
+              "name": "Sports & Beachwear",
+              "parent_catid": 11000538
+            }
+          ],
           "display_name": "Women Clothes",
+          "image": "537b6270462a686b4e733a0813c3e4ad",
           "name": "Women Clothes",
           "parent_catid": 0
         }
       ]
     },
     "th": {
-      "actual_root_count": 24,
-      "categories_excerpt": [
+      "root_category_count": 24,
+      "categories": [
         {
           "catid": 11044959,
+          "children": [
+            {
+              "catid": 11045208,
+              "children": null,
+              "display_name": "เครื่องสำอางสำหรับผิวหน้า",
+              "image": "df665241402a15402560c28d14eb3413",
+              "name": "Make up",
+              "parent_catid": 11044959
+            },
+            {
+              "catid": 11045209,
+              "children": null,
+              "display_name": "เครื่องสำอางสำหรับดวงตา",
+              "image": "66d267a1308e6d723bbd4aaf0d10072b",
+              "name": "Eyes Makeup",
+              "parent_catid": 11044959
+            },
+            {
+              "catid": 11045200,
+              "children": null,
+              "display_name": "ลิป",
+              "image": "4328542983294ea5a60675fd434bc759",
+              "name": "Lips",
+              "parent_catid": 11044959
+            }
+          ],
           "display_name": "ความงามและของใช้ส่วนตัว",
+          "image": "dad0e4f4f94ab4a75392ebf587af5bf0",
           "name": "Beauty & Personal Care",
           "parent_catid": 0
         },
         {
           "catid": 11044942,
+          "children": [
+            {
+              "catid": 11045041,
+              "children": null,
+              "display_name": "อาหารเสริมเพื่อความงาม",
+              "image": "b59bbe366d6c538147a6ef83b58a0d4d",
+              "name": "Beauty Supplement",
+              "parent_catid": 11044942
+            },
+            {
+              "catid": 11045043,
+              "children": null,
+              "display_name": "อาหารสำหรับผู้ที่ต้องการควบคุมน้ำหนัก",
+              "image": "55b21048440c1c28e938f9ccc0db6acd",
+              "name": "Weight Management",
+              "parent_catid": 11044942
+            },
+            {
+              "catid": 11045042,
+              "children": null,
+              "display_name": "อาหารเสริมเพื่อการออกกำลังกาย",
+              "image": "5048de779e192b94b428ae0585b0df14",
+              "name": "Sport Supplement",
+              "parent_catid": 11044942
+            }
+          ],
           "display_name": "กลุ่มผลิตภัณฑ์เพื่อสุขภาพ",
+          "image": "c3283d2ba2ac9b209b3e09c1b1d54279",
           "name": "Health & Wellness",
           "parent_catid": 0
         }
       ]
     },
     "vn": {
-      "actual_root_count": 27,
-      "categories_excerpt": [
+      "root_category_count": 27,
+      "categories": [
         {
           "catid": 11035567,
+          "children": [
+            {
+              "catid": 11035568,
+              "children": null,
+              "display_name": "Áo Khoác",
+              "image": "9251aba9f04e2f2407578c8bf1764666",
+              "name": "Jackets, Coats & Vests",
+              "parent_catid": 11035567
+            },
+            {
+              "catid": 11035572,
+              "children": null,
+              "display_name": "Áo Vest và Blazer",
+              "image": "0f42e45eb51e8e25e160eaab370b3477",
+              "name": "Suit Jackets & Blazers",
+              "parent_catid": 11035567
+            },
+            {
+              "catid": 11035578,
+              "children": null,
+              "display_name": "Áo Hoodie, Áo Len & Áo Nỉ",
+              "image": "db0745bb3e636523fd2617756fa8b09f",
+              "name": "Hoodies & Sweatshirts",
+              "parent_catid": 11035567
+            }
+          ],
           "display_name": "Thời Trang Nam",
+          "image": "687f3967b7c2fe6a134a2c11894eea4b",
           "name": "Men Clothes",
           "parent_catid": 0
         },
         {
           "catid": 11035639,
+          "children": [
+            {
+              "catid": 11035648,
+              "children": null,
+              "display_name": "Quần",
+              "image": "299858e064025d073f0acc7798d77274",
+              "name": "Pants & Leggings",
+              "parent_catid": 11035639
+            },
+            {
+              "catid": 11035652,
+              "children": null,
+              "display_name": "Quần đùi",
+              "image": "a5d03e56bc832981c0b14d1b98492b5f",
+              "name": "Shorts",
+              "parent_catid": 11035639
+            },
+            {
+              "catid": 11035656,
+              "children": null,
+              "display_name": "Chân váy",
+              "image": "cdb8fe568c29fa39905dafbe1f4fecd3",
+              "name": "Skirts",
+              "parent_catid": 11035639
+            }
+          ],
           "display_name": "Thời Trang Nữ",
+          "image": "75ea42f9eca124e9cb3cde744c060e4d",
           "name": "Women Clothes",
           "parent_catid": 0
         }
       ]
     },
     "id": {
-      "actual_root_count": 26,
-      "categories_excerpt": [
+      "root_category_count": 26,
+      "categories": [
         {
           "catid": 11044258,
+          "children": [
+            {
+              "catid": 11044352,
+              "children": null,
+              "display_name": "Konsol Game",
+              "image": "ed16bf6821780696667aa7fd2e8159a6",
+              "name": "Console Machines",
+              "parent_catid": 11044258
+            },
+            {
+              "catid": 11044362,
+              "children": null,
+              "display_name": "Aksesoris Konsol",
+              "image": "72e6f02f355c2be5c6066d4fd70e269b",
+              "name": "Console Accessories",
+              "parent_catid": 11044258
+            },
+            {
+              "catid": 11044363,
+              "children": null,
+              "display_name": "Alat Casting",
+              "image": "702d079566786c926b9f156057b3b92c",
+              "name": "Casting Devices",
+              "parent_catid": 11044258
+            }
+          ],
           "display_name": "Elektronik",
+          "image": "dcd61dcb7c1448a132f49f938b0cb553",
           "name": "Electronics",
           "parent_catid": 0
         },
         {
           "catid": 11043451,
+          "children": [
+            {
+              "catid": 11043453,
+              "children": null,
+              "display_name": "Makanan Ringan",
+              "image": "949f98eba7b5ed7f44136beb3edffd3e",
+              "name": "Snacks",
+              "parent_catid": 11043451
+            },
+            {
+              "catid": 11043467,
+              "children": null,
+              "display_name": "Bahan Pokok",
+              "image": "c2d191b72dfee509156cb8d62b806dce",
+              "name": "Food Staples",
+              "parent_catid": 11043451
+            },
+            {
+              "catid": 11043496,
+              "children": null,
+              "display_name": "Menu Sarapan",
+              "image": "0a0d5992e6fbc848df17323fb438f39c",
+              "name": "Breakfast Cereals & Spread",
+              "parent_catid": 11043451
+            }
+          ],
           "display_name": "Makanan & Minuman",
+          "image": "7873b8c3824367239efb02d18eeab4f5",
           "name": "Food & Beverages",
           "parent_catid": 0
         }
       ]
     },
     "ph": {
-      "actual_root_count": 25,
-      "categories_excerpt": [
+      "root_category_count": 25,
+      "categories": [
         {
           "catid": 11021587,
+          "children": [
+            {
+              "catid": 11021590,
+              "children": null,
+              "display_name": "Tops",
+              "image": "d9160994e649491806dbaa820f4c7a99",
+              "name": "Tops",
+              "parent_catid": 11021587
+            },
+            {
+              "catid": 11021617,
+              "children": null,
+              "display_name": "Shorts",
+              "image": "40ba894b72a1974a57cfb2c220eadb8b",
+              "name": "Shorts",
+              "parent_catid": 11021587
+            },
+            {
+              "catid": 11021610,
+              "children": null,
+              "display_name": "Pants",
+              "image": "ba2cafafcf3173d4819d418b4f804cc4",
+              "name": "Pants",
+              "parent_catid": 11021587
+            }
+          ],
           "display_name": "Men's Apparel",
+          "image": "2e9bfe13ce9cecfbfad8010b843651f6",
           "name": "Men's Apparel",
           "parent_catid": 0
         },
         {
           "catid": 11021963,
+          "children": [
+            {
+              "catid": 11021969,
+              "children": null,
+              "display_name": "Dresses",
+              "image": "289daca4560fc1c8ebbfcae8a663e990",
+              "name": "Dresses",
+              "parent_catid": 11021963
+            },
+            {
+              "catid": 11044971,
+              "children": null,
+              "display_name": "Tops",
+              "image": "b89c84d054a6869acff22d366df783d2",
+              "name": "Tops",
+              "parent_catid": 11021963
+            },
+            {
+              "catid": 11021964,
+              "children": null,
+              "display_name": "Tees",
+              "image": "68b1f77e75dc3794870343fa68e39257",
+              "name": "Tees",
+              "parent_catid": 11021963
+            }
+          ],
           "display_name": "Women's Apparel",
+          "image": "372cf1ccdb799772760d819408df35ba",
           "name": "Women's Apparel",
           "parent_catid": 0
         }

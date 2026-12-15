@@ -1,0 +1,26 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/shop/items",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158,
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "_pagination": {
+      "has_more": false,
+      "offset": 0,
+      "page": 1,
+      "page_items": [],
+      "per_page": 30,
+      "shop_id": 217167158
+    },
+    "data": null,
+    "error": 0,
+    "error_msg": "success"
+  }
+}

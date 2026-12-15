@@ -1,0 +1,24 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/homepage/daily-discover",
+    "query": {
+      "country": "br",
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "feed_total": 500,
+      "feeds": [
+        {},
+        {},
+        {}
+      ]
+    },
+    "error": null,
+    "error_msg": null
+  }
+}

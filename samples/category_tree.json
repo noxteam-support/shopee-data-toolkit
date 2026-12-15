@@ -1,0 +1,118 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/category/tree",
+    "query": {
+      "country": "br"
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "category_list": [
+        {
+          "catid": 11059998,
+          "children": [
+            {
+              "catid": 11060245,
+              "children": null,
+              "display_name": "Vestidos",
+              "image": "br-50009109-684aa4dde81bf5bbcdb5fd0d5496e147",
+              "name": "Dresses",
+              "parent_catid": 11059998
+            },
+            {
+              "catid": 11060261,
+              "children": null,
+              "display_name": "Blusas",
+              "image": "br-50009109-669849a835b5a84b3c4263eb0fa6cb9e",
+              "name": "Tops",
+              "parent_catid": 11059998
+            },
+            {
+              "catid": 11060257,
+              "children": null,
+              "display_name": "Saias",
+              "image": "br-50009109-eb120810243f01212f4a8884b062d67a",
+              "name": "Skirts",
+              "parent_catid": 11059998
+            }
+          ],
+          "display_name": "Roupas Femininas",
+          "image": "br-50009109-111d4ee81a591253da7f8a9fc2775860",
+          "name": "Women Clothes",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11059983,
+          "children": [
+            {
+              "catid": 11060107,
+              "children": null,
+              "display_name": "Decoração",
+              "image": "ba8374c116316899a4c841c0c8a84526",
+              "name": "Decoration",
+              "parent_catid": 11059983
+            },
+            {
+              "catid": 11060116,
+              "children": null,
+              "display_name": "Artigos de Cozinha",
+              "image": "5ed105ad503ea71b543a07cbd51f0087",
+              "name": "Kitchenware",
+              "parent_catid": 11059983
+            },
+            {
+              "catid": 11060106,
+              "children": null,
+              "display_name": "Roupas de Cama",
+              "image": "0241c560528148a847b9c667913a8be7",
+              "name": "Bedding",
+              "parent_catid": 11059983
+            }
+          ],
+          "display_name": "Casa e Construção",
+          "image": "br-50009109-69c63b2deabe837ed5f41fd5d9b84762",
+          "name": "Home & Construction",
+          "parent_catid": 0
+        },
+        {
+          "catid": 11116689,
+          "children": [
+            {
+              "catid": 11116737,
+              "children": null,
+              "display_name": "Roupas Esportivas",
+              "image": "br-50009109-4d00f3d4cbbe0e094cf17dadb41fe8a3",
+              "name": "Sport Clothes",
+              "parent_catid": 11116689
+            },
+            {
+              "catid": 11116768,
+              "children": null,
+              "display_name": "Outros",
+              "image": "br-50009109-18fc8a9488ef8d136601ce07f92eeedb",
+              "name": "Others",
+              "parent_catid": 11116689
+            },
+            {
+              "catid": 11116690,
+              "children": null,
+              "display_name": "Roupas Femininas",
+              "image": "br-50009109-5cd6e548858acddfe8af81549fdc4e77",
+              "name": "Women Clothes",
+              "parent_catid": 11116689
+            }
+          ],
+          "display_name": "Roupas Plus Size",
+          "image": "br-50009109-9dbe7bbd415f53473ed0eab848605dc6",
+          "name": "Plus Size Clothes",
+          "parent_catid": 0
+        }
+      ]
+    },
+    "error": 0,
+    "error_msg": ""
+  }
+}

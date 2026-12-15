@@ -1,7 +1,7 @@
 {
   "_sample": {
-    "captured_at": "2026-12-14",
-    "source": "Xiapishu API /v1/jobs/shop_products",
+    "captured_at": "2026-12-15",
+    "source": "/v1/jobs/shop_products",
     "query": {
       "country": "sg",
       "shop_id": 303255924,
@@ -11,177 +11,105 @@
     },
     "actual_page_count": 20,
     "excerpt_count": 3,
-    "note": "Real response excerpt with selected public product fields; not a full or live response. Prices retain raw API units."
+    "page_token_redacted": false,
+    "note": "Real response excerpt with selected public fields. Arrays limited to first 3 entries; page token replaced by a marker. Use a fresh page-1 response for live pagination; raw price units are preserved."
   },
   "market": "sg",
   "status": "ok",
   "data": {
+    "batch_size": 20,
     "items": [
       {
-        "itemid": 53359981747,
-        "shopid": 303255924,
-        "item_data": {
-          "itemid": 53359981747,
-          "shopid": 303255924,
-          "item_card_display_price": {
-            "applied_product_promo_price": 1440000,
-            "discount": 86,
-            "model_id": 310881844565,
-            "model_selection_logic": 3,
-            "original_price": 1690000,
-            "price": 240000,
-            "promotion_id": 521653088043447,
-            "promotion_type": 201,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551344029278208,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "TESTFWV3",
-              "voucher_discount": 1200000
-            },
-            "recommended_platform_voucher_promotion_id": 1551344029278208,
-            "strikethrough_price": 1690000
-          },
-          "item_card_display_sold_count": {
-            "historical_sold_count": 1167,
-            "historical_sold_count_text": "1k+ sold",
-            "monthly_sold_count": 222,
-            "monthly_sold_count_text": "222 Sold/Month"
-          },
-          "item_rating": {
-            "rating_count": [
-              238,
-              0,
-              0,
-              4,
-              6,
-              228
-            ],
-            "rating_star": 4.9411764705882355
-          }
-        },
         "item_card_displayed_asset": {
+          "image": "sg-11134207-820lc-mnw9o38c8o3laf",
+          "images": [
+            "sg-11134207-820lc-mnw9o38c8o3laf",
+            "sg-11134207-820la-mnw9o384mrd23e",
+            "sg-11134207-820mj-mnw9o38awwsk80"
+          ],
           "name": "Fuggler x Alley Cats Series Blind Box Plush Pendant Keychain | 7 Designs Collectible Toy",
           "shop_location": "SG"
-        }
-      },
-      {
-        "itemid": 42818147271,
-        "shopid": 303255924,
+        },
         "item_data": {
-          "itemid": 42818147271,
-          "shopid": 303255924,
+          "catid": 100639,
           "item_card_display_price": {
-            "applied_product_promo_price": 1392000,
-            "discount": 88,
-            "model_id": 69936354372,
-            "model_selection_logic": 3,
-            "original_price": 1590000,
-            "price": 192000,
-            "promotion_id": 521653088043447,
-            "promotion_type": 201,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551344029278208,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "TESTFWV3",
-              "voucher_discount": 1200000
-            },
-            "recommended_platform_voucher_promotion_id": 1551344029278208,
-            "strikethrough_price": 1590000
+            "original_price": 1690000,
+            "price": 240000
           },
           "item_card_display_sold_count": {
-            "historical_sold_count": 1592,
-            "historical_sold_count_text": "1k+ sold",
-            "monthly_sold_count": 111,
-            "monthly_sold_count_text": "111 Sold/Month"
+            "historical_sold_count": 1171,
+            "monthly_sold_count": 224
           },
           "item_rating": {
-            "rating_count": [
-              198,
-              2,
-              3,
-              3,
-              5,
-              185
-            ],
-            "rating_star": 4.858585858585859
-          }
+            "rating_star": 4.941422594142259
+          },
+          "itemid": 53359981747,
+          "shopid": 303255924
         },
+        "itemid": 53359981747,
+        "shopid": 303255924
+      },
+      {
         "item_card_displayed_asset": {
+          "image": "sg-11134207-824jj-mef67xhqp7gn80",
+          "images": [
+            "sg-11134207-824jj-mef67xhqp7gn80",
+            "sg-11134207-824i5-mef6atn5yuiq2b",
+            "sg-11134207-824g3-mef6atn2f0u854"
+          ],
           "name": "Gui Gui Beautify Your Slime Mystery Slime Single Pack - Assorted*",
           "shop_location": "SG"
-        }
-      },
-      {
-        "itemid": 56959727349,
-        "shopid": 303255924,
+        },
         "item_data": {
-          "itemid": 56959727349,
-          "shopid": 303255924,
+          "catid": 100632,
           "item_card_display_price": {
-            "applied_product_promo_price": 854000,
-            "discount": 100,
-            "model_id": 292581467948,
-            "model_selection_logic": 3,
-            "original_price": 890000,
-            "price": 0,
-            "promotion_id": 521653088043447,
-            "promotion_type": 201,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551344029278208,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "TESTFWV3",
-              "voucher_discount": 854000
-            },
-            "recommended_platform_voucher_promotion_id": 1551344029278208,
-            "strikethrough_price": 890000
+            "original_price": 1590000,
+            "price": 390000
           },
           "item_card_display_sold_count": {
-            "historical_sold_count": 1223,
-            "historical_sold_count_text": "1k+ sold",
-            "monthly_sold_count": 103,
-            "monthly_sold_count_text": "103 Sold/Month"
+            "historical_sold_count": 1598,
+            "monthly_sold_count": 110
           },
           "item_rating": {
-            "rating_count": [
-              125,
-              0,
-              0,
-              3,
-              6,
-              116
-            ],
-            "rating_star": 4.904
-          }
+            "rating_star": 4.86
+          },
+          "itemid": 42818147271,
+          "shopid": 303255924
         },
+        "itemid": 42818147271,
+        "shopid": 303255924
+      },
+      {
         "item_card_displayed_asset": {
+          "image": "sg-11134207-820ol-mnnnu842mq6gef",
+          "images": [
+            "sg-11134207-820ol-mnnnu842mq6gef",
+            "sg-11134207-820nt-mnnnwihqufibd9",
+            "sg-11134207-820mc-mnnnwr3s153a65"
+          ],
           "name": "Gui Gui Mini Jar Beautify Your Slime Key Charm, 4 Different Gui Gui Scented Sensory Slimest  - Assorted*",
           "shop_location": "SG"
-        }
+        },
+        "item_data": {
+          "catid": 100632,
+          "item_card_display_price": {
+            "original_price": 890000,
+            "price": 0
+          },
+          "item_card_display_sold_count": {
+            "historical_sold_count": 1225,
+            "monthly_sold_count": 101
+          },
+          "item_rating": {
+            "rating_star": 4.904761904761905
+          },
+          "itemid": 56959727349,
+          "shopid": 303255924
+        },
+        "itemid": 56959727349,
+        "shopid": 303255924
       }
-    ]
+    ],
+    "total_count": 195
   }
 }

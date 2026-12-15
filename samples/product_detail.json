@@ -1,0 +1,41 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/product/detail",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158,
+      "item_id": 46268303264
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "item": {
+      "cat_id": 100643,
+      "currency": "BRL",
+      "historical_sold": null,
+      "image": "br-11134207-820mh-mw1l37iuiv4186",
+      "images": [
+        "br-11134207-820mh-mw1l37iuiv4186",
+        "br-11134207-820lk-mw1l37iv6qrm07",
+        "br-11134207-820ma-mw1l37iozegwa0"
+      ],
+      "is_official_shop": true,
+      "item_id": 46268303264,
+      "item_rating": {
+        "rating_star": null
+      },
+      "itemid": 46268303264,
+      "name": "Devocional Oi Deus, Sou Eu de Novo | 365 dias | Deive Leonardo",
+      "price": null,
+      "price_before_discount": null,
+      "price_max": null,
+      "price_min": null,
+      "shop_id": 217167158,
+      "shop_location": "São Paulo",
+      "shopid": 217167158,
+      "title": "Devocional Oi Deus, Sou Eu de Novo | 365 dias | Deive Leonardo"
+    }
+  }
+}

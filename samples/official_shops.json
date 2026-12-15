@@ -1,0 +1,30 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/official/shops",
+    "query": {
+      "country": "br",
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "official_shops": [
+        {
+          "shopid": 962032865
+        },
+        {
+          "shopid": 0
+        },
+        {
+          "shopid": 346208010
+        }
+      ],
+      "total": 847
+    },
+    "error": 0,
+    "error_msg": null
+  }
+}

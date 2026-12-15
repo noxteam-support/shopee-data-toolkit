@@ -22,7 +22,7 @@ Use search for keyword discovery, shop lists for competitor assortment research,
 
 ### See real results before registering
 
-All three advanced samples are excerpts of actual API responses captured on **2026-12-14**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. These are sample observations, not fixed page-size or availability guarantees.
+All three advanced samples are excerpts of actual API responses captured on **2026-12-15**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. The current contract specifies 30 items for search/category pages (20 in Indonesia), and 20 for shop pages; `limit` is ignored. Returned counts can be smaller when results are exhausted. This is not an availability guarantee.
 
 | Advanced sample | Request used | Observed full-page count | Included excerpt |
 |---|---|---:|---:|
@@ -32,7 +32,7 @@ All three advanced samples are excerpts of actual API responses captured on **20
 
 Product fields include IDs, product names, raw display/original prices, sales counts and ratings where returned. Preserve raw price semantics: a returned display price of zero is not a verified free-product offer. Missing fields remain missing. No working API credentials are included.
 
-Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint; the three advanced excerpts above were validated in Singapore.
+Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint. Advanced workflows were checked in Singapore; Indonesia search and category pages both returned 20 items. All 17 endpoints now have [indexed real samples](SAMPLES.md).
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
@@ -77,16 +77,36 @@ python3 shopee_data.py --out resumed.json resume YOUR_JOB_ID --market sg --wait 
 
 There are no automatic retries for ordinary requests or task creation. When a submission has an ambiguous network outcome, inspect your console before submitting again to avoid duplicate usage.
 
-Python task workflow:
+### Pagination: pass the page-1 token unchanged
+
+Pages are 1–10. **Search and category tasks require `page_token` from page 2 onward.** Save `data.page_token` from page 1 and pass it back with the same market, keyword/category and other query context. Shop-product pages do not require a token. Missing tokens return 400. Per the service documentation, an expired token can still produce a billable result; token validation is not a freshness guarantee.
+
+This example submits at most two tasks, and each submitted page can consume credits:
 
 ```python
-from shopee_data import Client
+import json
+from pathlib import Path
+from shopee_data import Client, next_page_params
 
 client = Client()
-job_id = client.create_job("search", {"country": "sg", "keyword": "coffee", "page": 1})
-result = client.wait_job(job_id)
-print(result)
+params = {"country": "sg", "keyword": "coffee", "page": 1}
+job_id = client.create_job("search", params)
+page1 = client.wait_job(job_id)
+with Path("coffee-page1.json").open("x", encoding="utf-8") as output:
+    json.dump(page1, output, ensure_ascii=False)
+
+following = next_page_params("search", params, page1)
+if following is not None:
+    page2_job = client.create_job("search", following)
+    page2 = client.wait_job(page2_job)
+    with Path("coffee-page2.json").open("x", encoding="utf-8") as output:
+        json.dump(page2, output, ensure_ascii=False)
 ```
+
+`next_page_params` only constructs parameters. It does not make a request. It stops at page 10, an empty list, or `nomore=true`, and keeps the original first-page token on later pages. Do not replace it with a job ID or the redacted marker in repository samples. To keep a saved parameter object out of shell quoting, use `job search --params-file next-page.json` (the same option is available for `call`).
+
+The service documents 7-day result retention, an account limit of 5 concurrent requests and 120 requests/minute. Advanced trial credits permit only one running task at a time; run the examples sequentially. See the current console for billing: ordinary $1.5/1,000 and advanced $20/1,000, with separate trial allowances. The docs say failed advanced tasks are refunded; this project does not verify your ledger or settlement.
+
 
 ## Supporting ordinary queries
 
@@ -117,37 +137,33 @@ python3 shopee_data.py --out product.csv --csv call product/detail \
   --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
 ```
 
+The default product response contains `data.item` with `item_id`, `shop_id` and `title` (legacy aliases can also appear). **Product basics do not provide usable price or sales data**; those CSV cells remain empty. Use advanced product lists for returned price/sales fields.
+
+To request the full original page, add `"raw":true` to product parameters. This returns a different page/state object and supports JSON output, not product CSV.
+
 CSV fields: `market`, `shop_id`, `item_id`, `name`, `currency`, `price_raw`, `historical_sold`, `rating`. Missing values remain empty. Product CSV export supports ordinary product details and advanced product-list responses.
 
-## Endpoints
+## Endpoint parameters and samples
 
-| Ordinary API | `call` endpoint |
-|---|---|
-| Shop basics / details | `shop/base` / `shop/detail` |
-| Shop categories / ratings / vouchers / sold items | `shop/categories` / `shop/ratings` / `shop/vouchers` / `shop/items` |
-| Product details / similar products | `product/detail` / `product/similar` |
-| Homepage discovery / flash-sale items | `homepage/daily-discover` / `flash/items` |
-| Category tree / official shops | `category/tree` / `official/shops` |
-| Search hints / trending queries | `search/hint` / `search/trending` |
+See [the complete bilingual sample index](SAMPLES.md) for **14 ordinary APIs + 3 advanced APIs**, and [api_contract.json](api_contract.json) for parameter allowlists. Unknown fields return 400 on the service; the client rejects them before making a request. Remove old `per_page` parameters. `search/trending` accepts `country` and `offset`, not `limit`. The client requires advanced callers to omit the ignored `limit` parameter. `shop/ratings` and `shop/items` currently do not support Taiwan (`tw`).
 
 ```bash
 python3 shopee_data.py call category/tree --params '{"country":"tw"}'
 python3 shopee_data.py call search/hint --params '{"country":"br","keyword":"livro"}'
+python3 shopee_data.py call search/trending --params '{"country":"br","offset":0}'
 ```
 
-Ordinary APIs also support `--method GET`. Advanced tasks use `job search`, `job shop_products` and `job category_items`. Consult **[the console API documentation](https://xiapishu.com/console/#docs)** for required parameters and endpoint-specific market availability.
+Ordinary APIs also support `--method GET`; authentication uses `X-API-Key` (or Bearer authorization on the service). Consult [the console API documentation](https://xiapishu.com/console/#docs) and [field definitions](https://xiapishu.com/data/) for current semantics.
 
 Markets: `sg` Singapore, `my` Malaysia, `th` Thailand, `vn` Vietnam, `id` Indonesia, `ph` Philippines, `tw` Taiwan and `br` Brazil. Passing category queries across markets does not imply every endpoint supports every market.
 
 ## Response handling and known observations
 
 - Ordinary responses generally use `{"status":"ok","data":...}`. Some upstream payloads contain another `data` envelope; the client preserves it.
-- **Keep raw price units.** `price_raw` is not automatically converted to currency amounts. Display prices, promotion prices and original prices can differ; validate semantics before monetary calculations.
-- The sample includes a real `price_raw=0` promotional display value. It is not a verified free-product offer.
+- **Keep raw price units.** The field documentation says integer prices generally use amount × 100000. `price_raw` stays unchanged; verify the field and currency before conversion. Display, original and promotional prices can differ.
+- A returned display price of zero is not a verified free-product offer. Missing prices/sales in product basics stay empty.
 - Similar-product results can be empty. HTTP 200 alone does not guarantee recommendations.
-- Observed advanced page sizes were **30** for search/category tasks and **20** for shop-product tasks. Do not hardcode a universal batch size. Supported page input is 1–10, subject to current service behavior.
-- In the validation sample, trending queries returned 35 entries for both `limit=1` and `limit=3`. Slice explicitly if needed and verify current API behavior.
-- Common errors include 400 invalid parameters, 401 authentication, 402 insufficient balance, 429 limits, and 502/504 upstream failures. See current service docs.
+- The service documents billable ordinary 200/404 responses; 400 parameter failures are not billed. Other errors include 401 authentication, 402 balance, 429 limits and upstream/gateway failures. A 404 is not a free retry signal. The client does not retry automatically.
 - Output files are created exclusively and never overwritten. CSV text fields receive formula-prefix protection.
 
 ## Languages and tests
@@ -168,9 +184,7 @@ Offline tests require no API key:
 python3 -m unittest -v
 ```
 
-Live validation on 2026-12-14 covered a normal sample for each of 14 ordinary endpoints, the submit/poll/result lifecycle for 3 task types, and category trees across 8 markets. Observed ordinary query latency was approximately 2.4–11 seconds and task lifecycles approximately 12–24 seconds.
-
-This is a small-sample observation, not a performance or availability guarantee. It does not cover all markets/parameters, load behavior or full billing validation. Only selected public-data excerpts are published here.
+The latest [verification report](VALIDATION.md) records the 2026-12-15 sweep: 14 ordinary endpoints, three advanced task types, token-based page 2 for search/category, shop page 2, Indonesia 20-item pages and 8-market category trees. Temporary gateway errors occurred and recovered on explicit rechecks. HTTP success with empty data is kept visible; no uptime, complete-market, load or billing guarantee is inferred.
 
 For `CERTIFICATE_VERIFY_FAILED` on macOS, repair your Python CA setup, for example with the Python installer's `Install Certificates.command`. Keep HTTPS certificate verification enabled.
 

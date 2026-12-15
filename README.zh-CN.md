@@ -24,7 +24,7 @@
 
 ### 三类高级接口，先看真实结果
 
-以下均为 **2026-12-14** 实际 API 响应的公开字段摘录，包含请求参数、当次完整页的商品数及前 3 条商品。观测到搜索/类目每页返回 **30 条**、店铺商品返回 **20 条**，仅代表此次样例，不承诺固定页数或可用性。
+以下均为 **2026-12-15** 实际 API 响应的公开字段摘录，包含请求参数、当次完整页的商品数及前 3 条商品。观测到搜索/类目每页返回 **30 条**、店铺商品返回 **20 条**，当前契约规定搜索/类目每页 30 条（印尼 20 条）、店铺商品 20 条，`limit` 会被忽略；结果不足时数量可能更少。这不是可用性保证。
 
 | 高级接口样例 | 实际请求条件 | 当次完整页数量 | 展示摘录 |
 |---|---|---:|---:|
@@ -34,7 +34,7 @@
 
 按真实返回保留商品/店铺 ID、名称、原始展示价/原价、销量和评分等公开字段。价格保留 API 原始单位；返回展示价为 0 不代表核实为免费商品。缺失字段不补造，仓库不包含可用 API Key。
 
-辅助普通接口样例：[店铺详情](sample_shop.json)、[8 市场类目树](sample_categories.json)。各接口的市场支持以当前文档为准；上面三类高级样例均在新加坡市场完成验证。
+辅助普通接口样例：[店铺详情](sample_shop.json)、[8 市场类目树](sample_categories.json)。各接口的市场支持以当前文档为准；上面三类高级样例均在新加坡验证，印尼搜索与类目页也均实测返回 20 条。另已补齐 [17 个接口的真实样例索引](SAMPLES.md)。
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
@@ -79,16 +79,36 @@ python3 shopee_data.py --out resumed.json resume YOUR_JOB_ID --market sg --wait 
 
 程序不会自动重试创建任务或普通查询。网络中断时先检查控制台记录，避免不必要的重复计量。
 
-Python 调用流程：
+### 翻页：原样回传第 1 页的令牌
+
+页码范围 1–10。**搜索和类目商品从第 2 页起必须传 `page_token`**。保存第 1 页返回的 `data.page_token`，后续使用相同市场、关键词/类目等查询条件并原样传回；店铺商品翻页不需要令牌。缺少令牌返回 400。文档说明过期令牌仍可能返回结果并正常扣费，令牌存在不保证结果的新鲜度。
+
+以下示例最多提交两页任务，每次提交都可能消耗额度：
 
 ```python
-from shopee_data import Client
+import json
+from pathlib import Path
+from shopee_data import Client, next_page_params
 
 client = Client()
-job_id = client.create_job("search", {"country": "sg", "keyword": "coffee", "page": 1})
-result = client.wait_job(job_id)
-print(result)
+params = {"country": "sg", "keyword": "coffee", "page": 1}
+job_id = client.create_job("search", params)
+page1 = client.wait_job(job_id)
+with Path("coffee-page1.json").open("x", encoding="utf-8") as output:
+    json.dump(page1, output, ensure_ascii=False)
+
+following = next_page_params("search", params, page1)
+if following is not None:
+    page2_job = client.create_job("search", following)
+    page2 = client.wait_job(page2_job)
+    with Path("coffee-page2.json").open("x", encoding="utf-8") as output:
+        json.dump(page2, output, ensure_ascii=False)
 ```
+
+`next_page_params` 只生成参数，不发请求；第 10 页、空列表或 `nomore=true` 时停止，后续页保留最初的第 1 页令牌。令牌不能替换成任务 ID，也不能使用仓库样例里的脱敏标记。保存好的参数对象可用 `job search --params-file next-page.json` 读取，普通 `call` 也支持 `--params-file`。
+
+文档说明结果保留 7 天；每账号最多 5 并发、每分钟 120 次请求。使用高级赠送次数时，同一时间只能运行 1 个任务，请顺序执行示例。当前文档价格为普通 $1.5/1,000 次、高级 $20/1,000 次，赠送次数分开计算；失败高级任务自动退款，具体扣费和退款以控制台为准，本项目不代替账单核对。
+
 
 ## 辅助普通接口查询
 
@@ -119,46 +139,38 @@ python3 shopee_data.py --out product.csv --csv call product/detail \
   --params '{"country":"br","shop_id":217167158,"item_id":46268303264}'
 ```
 
+默认商品详情为 `data.item`，主要字段是 `item_id`、`shop_id`、`title`，也可能保留旧名称别名。**商品基础详情不提供可用的价格和销量**，相应 CSV 单元格保留空值；需要价格/销量时查看高级商品列表返回。
+
+商品参数加 `"raw":true` 可返回完整原始页面状态对象，结构与默认商品详情不同，使用 JSON 输出，不能直接导出商品 CSV。
+
 导出包含 `market`、`shop_id`、`item_id`、`name`、`currency`、`price_raw`、`historical_sold`、`rating`。字段缺失时保留空值，不补造数据。CSV 导出适用于商品详情和高级商品列表结果。
 
-## 可用接口
+## 接口参数与全部样例
 
-| 普通接口 | `call` 名称 |
-|---|---|
-| 店铺基础信息 / 详情 | `shop/base` / `shop/detail` |
-| 店内分类 / 评价 / 优惠券 / 成交商品 | `shop/categories` / `shop/ratings` / `shop/vouchers` / `shop/items` |
-| 商品详情 / 相似商品 | `product/detail` / `product/similar` |
-| 首页推荐 / 闪购 | `homepage/daily-discover` / `flash/items` |
-| 类目树 / 官方店铺 | `category/tree` / `official/shops` |
-| 联想词 / 热搜词 | `search/hint` / `search/trending` |
-
-例如，查询类目或关键词联想：
+[完整中英文样例索引](SAMPLES.md) 覆盖 **14 个普通接口和 3 个高级接口**；参数白名单见 [api_contract.json](api_contract.json)。未知参数在服务端返回 400，客户端会在发请求前拦截。删除旧示例中的 `per_page`；热搜 `search/trending` 只接收 `country`、`offset`，不接收 `limit`。高级接口的 `limit` 被服务端忽略，客户端要求省略。台湾 `tw` 当前暂不支持 `shop/ratings` 和 `shop/items`。
 
 ```bash
 python3 shopee_data.py call category/tree --params '{"country":"tw"}'
 python3 shopee_data.py call search/hint --params '{"country":"br","keyword":"livro"}'
+python3 shopee_data.py call search/trending --params '{"country":"br","offset":0}'
 ```
 
-普通接口支持 `--method GET`。高级任务使用 `job search`、`job shop_products`、`job category_items`。具体参数和接口级市场限制见 **[控制台接入文档](https://xiapishu.com/console/#docs)**。
+普通接口支持 `--method GET`；客户端用 `X-API-Key` 请求头，服务端也支持 Bearer 鉴权。具体参数以 [控制台文档](https://xiapishu.com/console/#docs) 和 [字段列表](https://xiapishu.com/data/) 为准。
 
-市场代码：`sg` 新加坡、`my` 马来西亚、`th` 泰国、`vn` 越南、`id` 印度尼西亚、`ph` 菲律宾、`tw` 台湾、`br` 巴西。市场级类目查询通过，不等于每个接口都支持全部市场。
+市场代码：`sg` 新加坡、`my` 马来西亚、`th` 泰国、`vn` 越南、`id` 印尼、`ph` 菲律宾、`tw` 台湾、`br` 巴西。类目树验证通过不等于每个接口都支持全部市场。
 
 ## 返回结构与使用注意
 
 - 普通接口通常返回 `{"status":"ok","data":...}`；部分底层响应仍有一层 `data`。代码保留真实结构。
-- **价格保留原始单位**：`price_raw` 不直接标成元、美元或当地货币金额。不同接口展示价、促销价和原价可能不同，先确认字段语义再换算。
-- 示例中确实有 `price_raw=0`，这是返回的促销展示值，不表示已经验证商品可以免费购买。
+- **价格保留原始单位**：字段文档说明整型价格通常为实际金额 × 100000，`price_raw` 不自动换算。确认字段和币种后再计算；展示价、原价和促销价可能不同。
+- 展示价为 0 不代表已经核实为免费商品；商品基础详情缺少的价格/销量保留为空。
 - 相似商品允许空结果；不能因为 HTTP 200 就认定一定有推荐商品。
-- 本次样例中，高级搜索和分类任务每页返回 30 条，店铺任务返回 20 条。不要写死统一页大小；页码范围为 1–10，以实时接口为准。
-- 本次热搜词 `limit=1` 与 `limit=3` 均返回 35 条。需要固定长度时由客户端显式切片，并核对当前服务行为。
-- 同步接口常见错误包括 400 参数错误、401 鉴权失败、402 余额不足、429 限流、502/504 上游失败。以最新文档为准。
+- 文档说明普通接口 200/404 扣费、400 参数错误不扣费；其他错误包括 401 鉴权失败、402 余额不足、429 限流和上游/网关失败。404 不是免费重试信号，客户端不自动重试。
 - 输出文件采用“只创建、不覆盖”，避免误删已有研究结果。CSV 文本字段做公式前缀处理。
 
 ## 验证记录
 
-2026-12-14 对生产 API 完成了正常样例调用：14 个普通接口返回 HTTP 200；3 类高级任务完成提交、轮询及结果获取；8 个市场类目树有返回。普通查询样例耗时约 2.4–11 秒，3 类任务的观测周期约 12–24 秒。
-
-这是单次小样本验证，不是性能或可用性保证。未完成所有市场/参数组合、压力或完整计费验证。本仓库仅发布筛选后的公开数据摘录。
+[最新核查报告](VALIDATION.md) 记录了 2026-12-15 的验证：14 个普通接口、3 类高级任务、搜索/类目令牌翻页、店铺第 2 页、印尼 20 条页面及 8 市场类目树。出现过临时网关错误，显式重查后恢复。成功但为空的结果会保留记录，不据此承诺可用性、全部市场参数组合、性能或计费正确性。
 
 命令行帮助支持中英文：
 

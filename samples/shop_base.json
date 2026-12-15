@@ -1,0 +1,25 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/shop/base",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "follower_count": 74586,
+      "is_official_shop": true,
+      "item_count": 6321,
+      "name": "Livraria Cordeiro",
+      "rating_star": 4.94747,
+      "response_rate": 99,
+      "shopid": 217167158
+    },
+    "error": 0,
+    "error_msg": ""
+  }
+}

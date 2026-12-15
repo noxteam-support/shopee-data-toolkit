@@ -1,0 +1,29 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/shop/vouchers",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "shopid": 217167158,
+      "voucher_list": [
+        {
+          "discount_percentage": 3,
+          "discount_value": 0,
+          "min_spend": 3000000,
+          "shop_id": 217167158,
+          "title": "",
+          "voucher_code": "LIVRDEVOC"
+        }
+      ]
+    },
+    "error": 0,
+    "error_msg": null
+  }
+}

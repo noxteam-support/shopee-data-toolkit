@@ -1,0 +1,29 @@
+{
+  "_sample": {
+    "captured_at": "2026-12-15",
+    "source": "/api/v1/shopee/shop/categories",
+    "query": {
+      "country": "br",
+      "shop_id": 217167158,
+      "page": 1
+    },
+    "note": "Selected public fields from a real response; arrays limited to first 3 entries. Unlisted fields are omitted, not absent from the API."
+  },
+  "status": "ok",
+  "data": {
+    "data": {
+      "has_more": false,
+      "shop_categories": [
+        {
+          "display_name": "Devocionais",
+          "image": "br-11134207-820mh-mrss0d0ehe6e28",
+          "shop_category_id": 402152026,
+          "total": 104
+        }
+      ],
+      "total": 1
+    },
+    "error": 0,
+    "error_msg": ""
+  }
+}

@@ -1,7 +1,7 @@
 {
   "_sample": {
-    "captured_at": "2026-12-14",
-    "source": "Xiapishu API /v1/jobs/category_items",
+    "captured_at": "2026-12-15",
+    "source": "/v1/jobs/category_items",
     "query": {
       "country": "sg",
       "category_id": 11012819,
@@ -9,180 +9,107 @@
     },
     "actual_page_count": 30,
     "excerpt_count": 3,
-    "note": "Real response excerpt with selected public product fields; not a full or live response. Prices retain raw API units."
+    "page_token_redacted": true,
+    "note": "Real response excerpt with selected public fields. Arrays limited to first 3 entries; page token replaced by a marker. Use a fresh page-1 response for live pagination; raw price units are preserved."
   },
   "market": "sg",
   "status": "ok",
   "data": {
+    "batch_size": 30,
     "items": [
       {
-        "itemid": 18524048236,
-        "shopid": 818664737,
+        "item_card_displayed_asset": {
+          "image": "sg-11134201-7qvdw-lfwjxo4f366m0c",
+          "images": [
+            "sg-11134201-7qvdw-lfwjxo4f366m0c",
+            "cn-11134207-7r98o-lxp2951p5qg323",
+            "cn-11134207-7r98o-lxp2951p4c3pa4"
+          ],
+          "name": "ONEWEAR 5/10/20pcs Disposable Panties Ladies Sterile Travel Business Trip Shorts Portable Pregnant Women Postpartum Confinement",
+          "shop_location": "SG"
+        },
         "item_data": {
-          "itemid": 18524048236,
-          "shopid": 818664737,
+          "catid": 100017,
           "item_card_display_price": {
-            "applied_product_promo_price": 298000,
-            "discount": 100,
-            "model_id": 181248948683,
-            "model_selection_logic": 3,
-            "original_price": 301000,
-            "price": 0,
-            "promotion_id": 494077909024964,
-            "promotion_type": 301,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher",
-                "__SYSTEM_AUTO_DISPATCH__"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551315314941952,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "FW26WELCOME12OFF",
-              "voucher_discount": 298000
-            },
-            "recommended_platform_voucher_promotion_id": 1551315314941952,
-            "strikethrough_price": 301000
+            "original_price": 554000,
+            "price": 0
           },
           "item_card_display_sold_count": {
-            "historical_sold_count": 22383,
-            "historical_sold_count_text": "20k+ sold",
-            "monthly_sold_count": 69,
-            "monthly_sold_count_text": "69 Sold/Month"
+            "historical_sold_count": 111321,
+            "monthly_sold_count": 4103
           },
           "item_rating": {
-            "rating_count": [
-              3016,
-              13,
-              17,
-              50,
-              165,
-              2771
-            ],
-            "rating_star": 4.877984084880636
-          }
+            "rating_star": 4.895725894671043
+          },
+          "itemid": 20779768752,
+          "shopid": 782156218
         },
-        "item_card_displayed_asset": {
-          "name": "36 COLORS HIjab Inner Tudung SnowCap Underscarf Tieback Caps Inner Ninja",
-          "shop_location": "Mainland China"
-        }
+        "itemid": 20779768752,
+        "shopid": 782156218
       },
       {
-        "itemid": 22273932257,
-        "shopid": 832312670,
+        "item_card_displayed_asset": {
+          "image": "sg-11134201-825ap-mqff7hxppqmn1b",
+          "images": [
+            "sg-11134201-825ap-mqff7hxppqmn1b",
+            "sg-11134207-7rdy6-lybu787ltl4c4a",
+            "sg-11134207-7rcdk-lrpa0xhb5tav82"
+          ],
+          "name": "mixshop Women's Cotton Disposable Panties | EO Sterilized | Individually Packed | Travel Underwear",
+          "shop_location": "SG"
+        },
         "item_data": {
-          "itemid": 22273932257,
-          "shopid": 832312670,
+          "catid": 100017,
           "item_card_display_price": {
-            "applied_product_promo_price": 436000,
-            "discount": 100,
-            "model_id": 49678952523,
-            "model_selection_logic": 3,
-            "original_price": 785000,
-            "price": 0,
-            "promotion_id": 521731710267948,
-            "promotion_type": 201,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher",
-                "__SYSTEM_AUTO_DISPATCH__"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551315314941952,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "FW26WELCOME12OFF",
-              "voucher_discount": 436000
-            },
-            "recommended_platform_voucher_promotion_id": 1551315314941952,
-            "strikethrough_price": 785000
+            "original_price": 240000,
+            "price": 0
           },
           "item_card_display_sold_count": {
-            "historical_sold_count": 22352,
-            "historical_sold_count_text": "20k+ sold",
-            "monthly_sold_count": 50,
-            "monthly_sold_count_text": "50 Sold/Month"
+            "historical_sold_count": 125235,
+            "monthly_sold_count": 1265
           },
           "item_rating": {
-            "rating_count": [
-              5241,
-              136,
-              127,
-              345,
-              501,
-              4132
-            ],
-            "rating_star": 4.59618320610687
-          }
+            "rating_star": 4.884786476868327
+          },
+          "itemid": 21889607847,
+          "shopid": 286076538
         },
-        "item_card_displayed_asset": {
-          "name": "Maniyun 0.1cm Thin Summer Ice Silk Bra Women Comfort Non-wired Seamless Bra Lingerie",
-          "shop_location": "Mainland China"
-        }
+        "itemid": 21889607847,
+        "shopid": 286076538
       },
       {
-        "itemid": 18603023977,
-        "shopid": 447033207,
+        "item_card_displayed_asset": {
+          "image": "sg-11134207-7rbkt-lperrdwix6bq86",
+          "images": [
+            "sg-11134207-7rbkt-lperrdwix6bq86",
+            "sg-11134207-7rbmb-lqkkovvpbxadd9",
+            "sg-11134207-7rbnf-lqkkovvpbxa2bd"
+          ],
+          "name": "🇸🇬SG Local Seller🇸🇬Roaming Lion Disposable Premium Cotton Panties (5pcs) Women Underwear Travel Maternity Confinement",
+          "shop_location": "SG"
+        },
         "item_data": {
-          "itemid": 18603023977,
-          "shopid": 447033207,
+          "catid": 100017,
           "item_card_display_price": {
-            "applied_product_promo_price": 446000,
-            "discount": 100,
-            "model_id": 172780364010,
-            "model_selection_logic": 3,
-            "original_price": 643000,
-            "price": 0,
-            "promotion_id": 522005766095090,
-            "promotion_type": 201,
-            "recommended_platform_voucher_info": {
-              "groups": [
-                "BAU new user voucher",
-                "__SYSTEM_AUTO_DISPATCH__"
-              ],
-              "min_spend": 0,
-              "percentage_with_decimal": 0,
-              "promotion_id": 1551315314941952,
-              "time_info": {
-                "end_time": 1797350399,
-                "start_time": 1794384000
-              },
-              "voucher_code": "FW26WELCOME12OFF",
-              "voucher_discount": 446000
-            },
-            "recommended_platform_voucher_promotion_id": 1551315314941952,
-            "strikethrough_price": 643000
+            "original_price": 1099000,
+            "price": 0
           },
           "item_card_display_sold_count": {
-            "historical_sold_count": 27470,
-            "historical_sold_count_text": "20k+ sold",
-            "monthly_sold_count": 57,
-            "monthly_sold_count_text": "57 Sold/Month"
+            "historical_sold_count": 41157,
+            "monthly_sold_count": 857
           },
           "item_rating": {
-            "rating_count": [
-              4931,
-              45,
-              41,
-              181,
-              498,
-              4166
-            ],
-            "rating_star": 4.764145203812614
-          }
+            "rating_star": 4.881105081401086
+          },
+          "itemid": 19349206065,
+          "shopid": 50099480
         },
-        "item_card_displayed_asset": {
-          "name": "NEW PASHMINA INNER 2in1 CERUTY BABYDOLL PREMIUM Instant Reversible PASHMINA Inner Ciput Hijab Pashmina Hijab",
-          "shop_location": "Indonesia"
-        }
+        "itemid": 19349206065,
+        "shopid": 50099480
       }
-    ]
+    ],
+    "nomore": false,
+    "total_count": 500,
+    "page_token": "<REDACTED_PAGE_TOKEN>"
   }
 }
