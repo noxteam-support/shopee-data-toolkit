@@ -22,7 +22,7 @@ Use search for keyword discovery, shop lists for competitor assortment research,
 
 ### See real results before registering
 
-All three advanced samples are excerpts of actual API responses captured on **2026-12-15**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. The current contract specifies 30 items for search/category pages (20 in Indonesia), and 20 for shop pages; `limit` is ignored. Returned counts can be smaller when results are exhausted. This is not an availability guarantee.
+All three advanced samples are excerpts of actual API responses captured on **2026-12-15**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. The current contract specifies 30 items for search/category pages (20 in Indonesia), and 20 for shop pages; `limit` is ignored. Actual page lengths can be smaller: the Taiwan search check returned 26 items with `nomore=false`, while the selected Malaysian shop had only 11 items in total. This is not an availability guarantee.
 
 | Advanced sample | Request used | Observed full-page count | Included excerpt |
 |---|---|---:|---:|
@@ -32,7 +32,7 @@ All three advanced samples are excerpts of actual API responses captured on **20
 
 Product fields include IDs, product names, raw display/original prices, sales counts and ratings where returned. Preserve raw price semantics: a returned display price of zero is not a verified free-product offer. Missing fields remain missing. No working API credentials are included.
 
-Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint. Advanced workflows were checked in Singapore; Indonesia search and category pages both returned 20 items. All 17 endpoints now have [indexed real samples](SAMPLES.md).
+Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint. Advanced workflows were checked in Singapore; Indonesia search and category pages both returned 20 items. All 17 endpoints now have [indexed real samples](SAMPLES.md). See the [8-market actual count matrix](MARKET_COUNTS.md) for one page-1 request per market and advanced API type, including underfilled pages.
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git

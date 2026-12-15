@@ -73,6 +73,12 @@ Payments, refund settlement, limit stress tests, expired-token correctness and a
 
 ## 本地检查 / Local checks
 
-30 项离线测试及 Ruff 检查通过。已核对 JSON、样例索引、相对链接和参数清单，并检查发布文件不包含本地真实 Key、实时翻页令牌或逐条评价者数据。
+32 项离线测试及 Ruff 检查通过。已核对 JSON、样例索引、相对链接和参数清单，并检查发布文件不包含本地真实 Key、实时翻页令牌或逐条评价者数据。
 
-30 offline tests and Ruff checks passed. JSON, sample links and the parameter contract were checked. Published files were screened for the actual local key, live pagination tokens and review-level identities. GET with Bearer authentication also returned 200 for the Singapore category tree.
+32 offline tests and Ruff checks passed. JSON, sample links and the parameter contract were checked. Published files were screened for the actual local key, live pagination tokens and review-level identities. GET with Bearer authentication also returned 200 for the Singapore category tree.
+
+## 每市场一次 / One request per market
+
+后续又对 8 市场的 3 类高级接口各提交一次第 1 页任务，共 24 次；完整数量和请求条件见 [市场实测条数](MARKET_COUNTS.md)。台湾搜索为 26 条且未到末页；台湾所选类目成功响应省略 `items`，并返回 `batch_size=0`、`total_count=0`、`nomore=true`。客户端保留这种空结果，分页助手停止继续翻页。新增这两项回归测试后共 32 项通过。
+
+A further 24 page-1 tasks covered all three advanced types across eight markets; see the [count matrix](MARKET_COUNTS.md) for exact inputs. Taiwan search returned a non-terminal 26-item page. The selected Taiwan category omitted `items` with explicit zero/exhaustion metadata. The client preserves that empty result and stops pagination; 32 tests pass after adding two regressions.

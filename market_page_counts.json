@@ -1,0 +1,470 @@
+{
+  "verified_on": "2026-12-15",
+  "method": "Exactly one page-1 task submission per market and advanced API type; search keyword coffee. Shop IDs come from each market search response; category IDs come from that market category tree. Retrievals may be repeated for transient gateway failures, never task submissions.",
+  "results": [
+    {
+      "country": "sg",
+      "kind": "search",
+      "params": {
+        "country": "sg",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:08.344437+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 7792,
+      "nomore": false,
+      "total_count": 222
+    },
+    {
+      "country": "sg",
+      "kind": "shop_products",
+      "params": {
+        "country": "sg",
+        "shop_id": 1932570047,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:16.139343+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7060,
+      "total_count": 83
+    },
+    {
+      "country": "sg",
+      "kind": "category_items",
+      "params": {
+        "country": "sg",
+        "category_id": 11012819,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:23.201572+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 7089,
+      "nomore": false,
+      "total_count": 500
+    },
+    {
+      "country": "my",
+      "kind": "search",
+      "params": {
+        "country": "my",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:30.291190+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 7166,
+      "nomore": false,
+      "total_count": 218
+    },
+    {
+      "country": "my",
+      "kind": "shop_products",
+      "params": {
+        "country": "my",
+        "shop_id": 1007428989,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:37.458532+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 11,
+      "batch_size": 11,
+      "unique_pairs": 11,
+      "elapsed_ms": 7128,
+      "nomore": true,
+      "total_count": 11
+    },
+    {
+      "country": "my",
+      "kind": "category_items",
+      "params": {
+        "country": "my",
+        "category_id": 11000979,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:44.587936+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 12515,
+      "nomore": false,
+      "total_count": 2500
+    },
+    {
+      "country": "th",
+      "kind": "search",
+      "params": {
+        "country": "th",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:43:57.103559+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 6974,
+      "nomore": false,
+      "total_count": 208
+    },
+    {
+      "country": "th",
+      "kind": "shop_products",
+      "params": {
+        "country": "th",
+        "shop_id": 1449018616,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:04.079399+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7351,
+      "total_count": 1000
+    },
+    {
+      "country": "th",
+      "kind": "category_items",
+      "params": {
+        "country": "th",
+        "category_id": 11044959,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:11.432515+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 12336,
+      "nomore": false,
+      "total_count": 2500
+    },
+    {
+      "country": "vn",
+      "kind": "search",
+      "params": {
+        "country": "vn",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:23.769799+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 13112,
+      "nomore": false,
+      "total_count": 196
+    },
+    {
+      "country": "vn",
+      "kind": "shop_products",
+      "params": {
+        "country": "vn",
+        "shop_id": 1782482148,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:36.884557+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7002,
+      "total_count": 75
+    },
+    {
+      "country": "vn",
+      "kind": "category_items",
+      "params": {
+        "country": "vn",
+        "category_id": 11035567,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:43.889491+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 12551,
+      "nomore": false,
+      "total_count": 2500
+    },
+    {
+      "country": "id",
+      "kind": "search",
+      "params": {
+        "country": "id",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:44:56.441438+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 6982,
+      "nomore": false,
+      "total_count": 201
+    },
+    {
+      "country": "id",
+      "kind": "shop_products",
+      "params": {
+        "country": "id",
+        "shop_id": 265489563,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:03.426632+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7676,
+      "total_count": 289
+    },
+    {
+      "country": "id",
+      "kind": "category_items",
+      "params": {
+        "country": "id",
+        "category_id": 11044258,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:11.104974+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7275,
+      "nomore": false,
+      "total_count": 2500
+    },
+    {
+      "country": "ph",
+      "kind": "search",
+      "params": {
+        "country": "ph",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:18.381773+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 7033,
+      "nomore": false,
+      "total_count": 323
+    },
+    {
+      "country": "ph",
+      "kind": "shop_products",
+      "params": {
+        "country": "ph",
+        "shop_id": 461022112,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:25.418481+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 7034,
+      "total_count": 27
+    },
+    {
+      "country": "ph",
+      "kind": "category_items",
+      "params": {
+        "country": "ph",
+        "category_id": 11021587,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:32.454300+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 6905,
+      "nomore": false,
+      "total_count": 2500
+    },
+    {
+      "country": "tw",
+      "kind": "search",
+      "params": {
+        "country": "tw",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:39.360680+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 26,
+      "batch_size": 26,
+      "unique_pairs": 26,
+      "elapsed_ms": 12357,
+      "nomore": false,
+      "total_count": 309
+    },
+    {
+      "country": "tw",
+      "kind": "shop_products",
+      "params": {
+        "country": "tw",
+        "shop_id": 1069893564,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:51.721896+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 6945,
+      "total_count": 335
+    },
+    {
+      "country": "tw",
+      "kind": "category_items",
+      "params": {
+        "country": "tw",
+        "category_id": 11040766,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:45:58.672371+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "empty_result_without_items",
+      "actual_items": null,
+      "batch_size": 0,
+      "elapsed_ms": 6796,
+      "nomore": true,
+      "total_count": 0
+    },
+    {
+      "country": "br",
+      "kind": "search",
+      "params": {
+        "country": "br",
+        "keyword": "coffee",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:46:05.475747+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 12475,
+      "nomore": false,
+      "total_count": 303
+    },
+    {
+      "country": "br",
+      "kind": "shop_products",
+      "params": {
+        "country": "br",
+        "shop_id": 414587888,
+        "by": "sales",
+        "order": "desc",
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:46:17.953050+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 20,
+      "batch_size": 20,
+      "unique_pairs": 20,
+      "elapsed_ms": 6979,
+      "total_count": 73
+    },
+    {
+      "country": "br",
+      "kind": "category_items",
+      "params": {
+        "country": "br",
+        "category_id": 11059998,
+        "page": 1
+      },
+      "captured_at": "2026-12-15T09:46:24.934059+00:00",
+      "create_http": 202,
+      "result_http": 200,
+      "outcome": "ok",
+      "actual_items": 30,
+      "batch_size": 30,
+      "unique_pairs": 30,
+      "elapsed_ms": 7000,
+      "nomore": false,
+      "total_count": 2500
+    }
+  ]
+}

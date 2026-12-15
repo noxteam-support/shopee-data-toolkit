@@ -108,12 +108,25 @@ def validate_params(endpoint: str, params: dict, *, advanced: bool = False) -> N
         raise ValueError("order must be desc or asc")
 
 
+def is_empty_advanced_result(data: object) -> bool:
+    """Recognize the observed empty-result form that omits the items array."""
+    return (
+        isinstance(data, dict)
+        and "items" not in data
+        and data.get("batch_size") == 0
+        and data.get("total_count") == 0
+        and data.get("nomore") is True
+    )
+
+
 def next_page_params(kind: str, params: dict, result: dict) -> dict | None:
     """Build one explicit next-page request; never submit or auto-charge a task."""
     if kind not in JOBS:
         raise ValueError("Unknown task kind")
     validate_params(kind, params, advanced=True)
     data = result.get("data")
+    if is_empty_advanced_result(data):
+        return None
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("Expected a completed advanced product-list result")
     if params.get("page", 1) >= 10 or data.get("nomore") is True or not data["items"]:
@@ -218,7 +231,8 @@ class Client:
                     raise TimeoutError(f"Task {job_id} completed; retrieve its result later")
                 result = self._request("GET", "/v1/jobs/" + job_id + "/result", timeout=min(self.timeout, remaining))
                 data = result.get("data")
-                if result.get("status") != "ok" or not isinstance(data, dict) or not isinstance(data.get("items"), list):
+                valid_data = isinstance(data, dict) and isinstance(data.get("items"), list)
+                if result.get("status") != "ok" or not (valid_data or is_empty_advanced_result(data)):
                     raise APIError(f"Task {job_id}: result did not contain a product list")
                 return result
             if status in {"failed", "cancelled", "expired"}:

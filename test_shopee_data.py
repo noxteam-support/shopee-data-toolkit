@@ -89,6 +89,11 @@ class ClientTests(unittest.TestCase):
             with self.assertRaisesRegex(APIError, "product list"):
                 self.client.wait_job("task-test")
 
+    def test_observed_empty_category_result_is_preserved(self):
+        result = {"status": "ok", "data": {"batch_size": 0, "total_count": 0, "nomore": True}}
+        with patch.object(self.client, "_request", side_effect=[{"status": "done"}, result]):
+            self.assertEqual(self.client.wait_job("task-test"), result)
+
     def test_timeout_preserves_job_id_for_resume(self):
         with patch("shopee_data.time.monotonic", side_effect=[0, 2]):
             with self.assertRaisesRegex(TimeoutError, "xiapishu-unit-test"):
@@ -155,6 +160,10 @@ class PaginationTests(unittest.TestCase):
     def test_missing_result_token_is_actionable(self):
         with self.assertRaisesRegex(ValueError, "page_token"):
             next_page_params("search", {"country": "sg", "keyword": "coffee"}, {"data": {"items": [{}]}})
+
+    def test_empty_result_without_items_stops_pagination(self):
+        result = {"status": "ok", "data": {"batch_size": 0, "total_count": 0, "nomore": True}}
+        self.assertIsNone(next_page_params("category_items", {"country": "tw", "category_id": 11040766}, result))
 
 
 class ExportTests(unittest.TestCase):
