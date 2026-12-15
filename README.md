@@ -22,7 +22,7 @@ Use search for keyword discovery, shop lists for competitor assortment research,
 
 ### See real results before registering
 
-All three advanced samples are excerpts of actual API responses captured on **2026-12-15**. Each retains the request parameters, the observed full-page item count and the first three items with selected public fields. Search/category returned **30 items** per observed page; shop products returned **20**. The current contract specifies 30 items for search/category pages (20 in Indonesia), and 20 for shop pages; `limit` is ignored. Actual page lengths can be smaller: the Taiwan search check returned 26 items with `nomore=false`, while the selected Malaysian shop had only 11 items in total. This is not an availability guarantee.
+These excerpts come from actual API responses captured on **2026-12-15**, retaining request parameters, the observed item count and the first three products. **Advanced APIs typically return 20–30 items per page; actual counts vary by market, endpoint and query results. Underfilled or empty results may contain fewer than 20 items.** The `limit` parameter is ignored. The table below preserves each sample’s actual returned count.
 
 | Advanced sample | Request used | Observed full-page count | Included excerpt |
 |---|---|---:|---:|
