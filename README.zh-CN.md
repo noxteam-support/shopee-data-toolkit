@@ -8,7 +8,7 @@
 
 数据接口由 **[虾皮数据 Xiapishu](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)** 提供。本项目是第三方数据服务的接入示例，与 Shopee 官方没有隶属关系。
 
-**[查看真实数据样例](sample_data.json) · [注册并获取自己的 API Key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [English guide](README.md) · [Telegram 联系我们](https://t.me/xulei324)**
+**[查看真实数据样例](sample_data.json) · [注册并获取自己的 API Key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [English guide](README.md) · [Telegram 联系我们](https://t.me/xiapishu_support)**
 
 ## 核心能力：三类高级接口
 
@@ -194,6 +194,6 @@ python3 -m unittest -v
 
 示例程序问题请提 Issue，并附脱敏后的接口路径、参数和错误信息，**不要提供真实 API Key**。账户、额度和数据服务问题请通过 [虾皮数据控制台](https://xiapishu.com/console/) 联系服务方。
 
-接口接入、数据需求或字段定制咨询，可联系 **[Telegram：@xulei324](https://t.me/xulei324)**。
+接口接入、数据需求或字段定制咨询，可联系 **[Telegram：@xiapishu_support](https://t.me/xiapishu_support)**。
 
 代码使用 [MIT License](LICENSE)。样例数据的使用仍应尊重数据来源的适用条款；不收集买家个人资料。

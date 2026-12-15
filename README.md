@@ -6,7 +6,7 @@
 
 Build product-research workflows around three asynchronous advanced APIs: discover products by keyword, inspect a shop’s product list, or explore products within a category. This dependency-free Python client handles task submission, polling and JSON/CSV export. Data is provided by **[Xiapishu · 虾皮数据](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)**. This is a third-party data-service integration, independent of Shopee.
 
-**[See real data samples](sample_data.json) · [Register for your own API key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [中文说明](README.zh-CN.md) · [Contact us on Telegram](https://t.me/xulei324)**
+**[See real data samples](sample_data.json) · [Register for your own API key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [中文说明](README.zh-CN.md) · [Contact us on Telegram](https://t.me/xiapishu_support)**
 
 ## Start with the advanced APIs
 
@@ -192,6 +192,6 @@ For `CERTIFICATE_VERIFY_FAILED` on macOS, repair your Python CA setup, for examp
 
 Open an Issue for example-code problems with a redacted endpoint, parameters and error. **Never post a real API key.** For accounts, allowance and data-service questions, use [the Xiapishu console](https://xiapishu.com/console/).
 
-For API integration, data requirements or custom fields, contact **[Telegram: @xulei324](https://t.me/xulei324)**.
+For API integration, data requirements or custom fields, contact **[Telegram: @xiapishu_support](https://t.me/xiapishu_support)**.
 
 Code: [MIT License](LICENSE). Use data excerpts in accordance with applicable source terms. This project does not collect buyer personal information.
