@@ -36,6 +36,19 @@
 
 辅助普通接口样例：[店铺详情](sample_shop.json)、[8 市场类目树](sample_categories.json)。各接口的市场支持以当前文档为准；上面三类高级样例均在新加坡验证，印尼搜索与类目页也均实测返回 20 条。另已补齐 [17 个接口的真实样例索引](SAMPLES.md)。各市场三类高级接口分别请求第 1 页的结果见 [8 市场实际条数表](MARKET_COUNTS.md)，同时列出不足一页的情况。
 
+#### 关键词搜索的销量和价格字段
+
+以下路径相对于[关键词搜索样例](sample_data.json)中每件商品的 `item_data` 对象。
+
+| 字段 | 含义 | 样例第一件商品 |
+|---|---|---:|
+| `item_card_display_sold_count.monthly_sold_count` | Shopee 返回的月销量 | 1309 |
+| `item_card_display_sold_count.historical_sold_count` | Shopee 返回的历史销量 | 2278 |
+| `item_card_display_price.original_price` | 折前原价，保留 API 原始单位 | 698000 |
+| `item_card_display_price.price` | 展示价，保留 API 原始单位 | 0 |
+
+分析时分别保留月销量、历史销量、折前原价和展示价。需要全部四个字段时请读取原始 JSON。工具自带的 CSV 导出包含历史销量及原始展示价。
+
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
 cd shopee-data-toolkit

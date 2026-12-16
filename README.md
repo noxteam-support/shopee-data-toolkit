@@ -34,6 +34,19 @@ Product fields include IDs, product names, raw display/original prices, sales co
 
 Supporting ordinary-API samples: [shop details](sample_shop.json) and [category trees across 8 markets](sample_categories.json). Market coverage varies by endpoint. Advanced workflows were checked in Singapore; Indonesia search and category pages both returned 20 items. All 17 endpoints now have [indexed real samples](SAMPLES.md). See the [8-market actual count matrix](MARKET_COUNTS.md) for one page-1 request per market and advanced API type, including underfilled pages.
 
+#### Read sales and prices in keyword search
+
+In the [keyword search sample](sample_data.json), these paths are relative to each product's `item_data` object.
+
+| Field | Meaning | First sample item |
+|---|---|---:|
+| `item_card_display_sold_count.monthly_sold_count` | Monthly sales reported by Shopee | 1309 |
+| `item_card_display_sold_count.historical_sold_count` | Historical sales reported by Shopee | 2278 |
+| `item_card_display_price.original_price` | Original price before the displayed discount, in raw API units | 698000 |
+| `item_card_display_price.price` | Display price, in raw API units | 0 |
+
+Keep the two sales counts separate and preserve the original price independently of the display price. Use the raw JSON when you need all four fields. The bundled CSV export includes historical sales and the raw display price.
+
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
 cd shopee-data-toolkit
