@@ -49,6 +49,8 @@
 
 分析时分别保留月销量、历史销量、折前原价和展示价。需要全部四个字段时请读取原始 JSON。工具自带的 CSV 导出包含历史销量及原始展示价。
 
+需要用自己的 API Key 试跑关键词搜索时，可在[虾皮书开发者控制台](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs)查看调用步骤。[关键词搜索字段说明](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)列出了请求参数和返回样例。
+
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
 cd shopee-data-toolkit

@@ -47,6 +47,8 @@ In the [keyword search sample](sample_data.json), these paths are relative to ea
 
 Keep the two sales counts separate and preserve the original price independently of the display price. Use the raw JSON when you need all four fields. The bundled CSV export includes historical sales and the raw display price.
 
+To try a live keyword query with your own API key, open the [Xiapishu developer console](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs). Start with the [keyword search field reference](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit) for the request fields and response examples.
+
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
 cd shopee-data-toolkit
