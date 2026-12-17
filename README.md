@@ -6,7 +6,14 @@
 
 Build product-research workflows around three asynchronous advanced APIs: discover products by keyword, inspect a shop’s product list, or explore products within a category. This dependency-free Python client handles task submission, polling and JSON/CSV export. Data is provided by **[Xiapishu · 虾皮数据](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)**. This is a third-party data-service integration, independent of Shopee.
 
-**[See real data samples](sample_data.json) · [Register for your own API key](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [中文说明](README.zh-CN.md) · [Contact us on Telegram](https://t.me/xiapishu_support)**
+**[See real data samples](sample_data.json) · [Try on Xiapishu](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [Try on Apify](https://apify.com/noxteam/shopee-advanced-api/examples) · [Contact us on Telegram](https://t.me/xiapishu_support)**
+
+## Choose how to try the APIs
+
+| Platform | How to get started |
+|---|---|
+| **Xiapishu** | [Register at xiapishu.com](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) to try live requests and create an API key for the Python examples below or your own integration. |
+| **Apify** | Sign in to Apify and run the [Advanced API](https://apify.com/noxteam/shopee-advanced-api) for keyword search, shop products and category products, or the [Basic API](https://apify.com/noxteam/shopee-basic-api) for product details, shop profiles and reviews. Start from a [ready-to-run advanced example](https://apify.com/noxteam/shopee-advanced-api/examples). Apify handles usage and billing, and no Xiapishu API key or Shopee Cookie is required. |
 
 ## Start with the advanced APIs
 
@@ -47,7 +54,7 @@ In the [keyword search sample](sample_data.json), these paths are relative to ea
 
 Keep the two sales counts separate and preserve the original price independently of the display price. Use the raw JSON when you need all four fields. The bundled CSV export includes historical sales and the raw display price.
 
-To try a live keyword query with your own API key, open the [Xiapishu developer console](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs). Start with the [keyword search field reference](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit) for the request fields and response examples.
+To try a live keyword query with your own API key, open the [Xiapishu developer console](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs). Start with the [keyword search field reference](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit) for the request fields and response examples. You can also run the [Singapore keyword search example on Apify](https://apify.com/noxteam/shopee-advanced-api/examples/shopee-singapore-search-with-sales-and-prices).
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
