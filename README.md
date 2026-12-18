@@ -99,6 +99,8 @@ python3 shopee_data.py --out resumed.json resume YOUR_JOB_ID --market sg --wait 
 
 There are no automatic retries for ordinary requests or task creation. When a submission has an ambiguous network outcome, inspect your console before submitting again to avoid duplicate usage.
 
+Xiapishu retains completed job results for 7 days. Save the result locally if you need it after that window.
+
 ### Pagination: pass the page-1 token unchanged
 
 Pages are 1–10. **Search and category tasks require `page_token` from page 2 onward.** Save `data.page_token` from page 1 and pass it back with the same market, keyword/category and other query context. Shop-product pages do not require a token. Missing tokens return 400. Per the service documentation, an expired token can still produce a billable result; token validation is not a freshness guarantee.
