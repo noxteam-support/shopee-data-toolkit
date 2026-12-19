@@ -8,16 +8,37 @@
 
 数据接口由 **[虾皮数据 Xiapishu](https://xiapishu.com/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)** 提供。本项目是第三方数据服务的接入示例，与 Shopee 官方没有隶属关系。
 
-**[查看真实数据样例](sample_data.json) · [在虾皮书试用](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [在 Apify 试跑](https://apify.com/noxteam/shopee-advanced-api/examples) · [Telegram 联系我们](https://t.me/xiapishu_support)**
+**[查看真实数据样例](sample_data.json) · [在虾皮书试用](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) · [在 Apify 试跑](https://apify.com/noxteam/shopee-search-scraper/examples) · [Telegram 联系我们](https://t.me/xiapishu_support)**
 
 ## 选择试用平台
 
 | 平台 | 如何开始 |
 |---|---|
 | **虾皮书官网** | [注册 xiapishu.com](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#register) 后可试用实时接口，并生成自己的 API Key，用于下方 Python 示例或接入自己的系统。 |
-| **Apify** | 登录 Apify 后可运行[高级版](https://apify.com/noxteam/shopee-advanced-api)查询关键词、店铺和类目商品，或运行[基础版](https://apify.com/noxteam/shopee-basic-api)查询商品详情、店铺资料和评价。可直接用[高级版预填示例](https://apify.com/noxteam/shopee-advanced-api/examples)试跑。用量和计费由 Apify 管理，客户无需提供虾皮书 API Key 或 Shopee Cookie。 |
+| **Apify** | 登录 Apify 后可运行[高级版](https://apify.com/noxteam/shopee-search-scraper)查询关键词、店铺和类目商品，或运行[基础版](https://apify.com/noxteam/shopee-basic-api)查询商品详情、店铺资料和评价。可直接用[高级版预填示例](https://apify.com/noxteam/shopee-search-scraper/examples)试跑。用量和计费由 Apify 管理，客户无需提供虾皮书 API Key 或 Shopee Cookie。 |
 
-## 核心能力：三类高级接口
+## 在 Apify 调用新版高级 Actor
+
+可以直接打开 [Apify 的三个预填任务](https://apify.com/noxteam/shopee-search-scraper/examples)，也可以在本地将 `APIFY_TOKEN` 设为自己的 Apify API Token，再运行下方任一示例。每次调用取一页，返回 JSON 数组，每件商品一行。价格使用当地货币单位。
+
+```bash
+apify_shopee_page() {
+  : "${APIFY_TOKEN:?Set APIFY_TOKEN to your own Apify API token}"
+  curl --fail-with-body --silent --show-error \
+    --url 'https://api.apify.com/v2/acts/noxteam~shopee-search-scraper/run-sync-get-dataset-items' \
+    --header "Authorization: Bearer ${APIFY_TOKEN}" \
+    --header 'Content-Type: application/json' \
+    --data "$1"
+}
+
+apify_shopee_page '{"endpoint":"search","country":"sg","keyword":"coffee","page":1}'
+apify_shopee_page '{"endpoint":"shop_products","country":"sg","shop_id":303255924,"by":"sales","order":"desc","page":1}'
+apify_shopee_page '{"endpoint":"category_items","country":"sg","category_id":11012819,"page":1}'
+```
+
+关键词搜索和类目商品查询第 2–10 页时，从第 1 页的 **Run summary** 复制 `pageToken`，保持市场和关键词或类目一致，并通过 `page_token` 传入。店铺商品只需修改页码。同步接口返回商品行，API 客户端也可从该次运行的默认键值存储中读取 `OUTPUT`，获取运行摘要和分页令牌。参见 [Actor 参数说明](https://apify.com/noxteam/shopee-search-scraper/input-schema)和 [Apify 定价](https://apify.com/noxteam/shopee-search-scraper/pricing)。
+
+## 直连虾皮书的三类高级接口
 
 | 高级接口 | 提交地址 | 适用场景 | 真实样例 |
 |---|---|---|---|
@@ -56,7 +77,7 @@
 
 分析时分别保留月销量、历史销量、折前原价和展示价。需要全部四个字段时请读取原始 JSON。工具自带的 CSV 导出包含历史销量及原始展示价。
 
-需要用自己的 API Key 试跑关键词搜索时，可在[虾皮书开发者控制台](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs)查看调用步骤。[关键词搜索字段说明](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)列出了请求参数和返回样例。也可以直接[在 Apify 试跑新加坡关键词搜索示例](https://apify.com/noxteam/shopee-advanced-api/examples/shopee-singapore-search-with-sales-and-prices)。
+需要用自己的 API Key 试跑关键词搜索时，可在[虾皮书开发者控制台](https://xiapishu.com/console/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit#docs)查看调用步骤。[关键词搜索字段说明](https://xiapishu.com/data/?utm_source=github&utm_medium=readme&utm_campaign=shopee-data-toolkit)列出了请求参数和返回样例。也可以直接[在 Apify 打开预填任务](https://apify.com/noxteam/shopee-search-scraper/examples)。
 
 ```bash
 git clone https://github.com/noxteam-support/shopee-data-toolkit.git
